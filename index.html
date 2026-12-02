@@ -188,7 +188,9 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .scrub input{width:100%;accent-color:#f2a516}
 
 /* what's new */
-.log{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.log{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.log{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.log{grid-template-columns:1fr}}
 .log article{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:20px}
 .log time{font:500 .75rem var(--f-num);color:var(--sel)}
 .log h3{font-size:1.25rem;margin:8px 0 6px}
@@ -404,9 +406,10 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
           <img src="assets/work/design/surface.jpg" alt="The corner of a pit drawn as a triangulated surface with contour lines." loading="lazy" hidden />
           <img src="assets/work/design/solid.jpg" alt="A closed solid of one block of the cut, lifted above the hole it came from." loading="lazy" hidden />
           <img src="assets/work/design/bench.jpg" alt="A three-bench pit built up from a toe string." loading="lazy" hidden />
+          <img src="assets/work/design/section.jpg" alt="A cross-section through an old highwall and pit floor with a measured chain: distances, gradient as a percent, degrees and 1 in n for each leg, and the totals." loading="lazy" hidden />
         </div>
         <div class="side">
-          <div class="seg many" role="group" aria-label="Design tool"><button type="button" aria-pressed="true" data-text="A pad at a set level, battered to the ground: cut in red, fill in blue." data-k="Cut · fill" data-v="67,335 BCM · 28,031 m³">Cut &amp; fill</button><button type="button" aria-pressed="false" data-text="An access ramp from a centreline: 20 m wide at 10%, battered to the ground." data-k="Length · grade" data-v="246 m · 10.0%">Ramp</button><button type="button" aria-pressed="false" data-text="A flat block grid projected onto the ground, with a wall down to the surface." data-k="Blocks" data-v="16 · 40 × 60 m">Project</button><button type="button" aria-pressed="false" data-text="The ground as a surface: triangles, 1 m contours, every fifth one marked." data-k="Contours" data-v="5,267 strings">Surface</button><button type="button" aria-pressed="false" data-text="A closed solid between the ground and the floor of the cut, lifted out to show it." data-k="Volume" data-v="418,074 m³">Solid</button><button type="button" aria-pressed="false" data-text="Benches up from a toe string: 10 m high at 65°, with 8 m berms." data-k="Excavation" data-v="363,388 BCM">Bench</button></div>
+          <div class="seg many" role="group" aria-label="Design tool"><button type="button" aria-pressed="true" data-text="A pad at a set level, battered to the ground: cut in red, fill in blue." data-k="Cut · fill" data-v="67,335 BCM · 28,031 m³">Cut &amp; fill</button><button type="button" aria-pressed="false" data-text="An access ramp from a centreline: 20 m wide at 10%, battered to the ground." data-k="Length · grade" data-v="246 m · 10.0%">Ramp</button><button type="button" aria-pressed="false" data-text="A flat block grid projected onto the ground, with a wall down to the surface." data-k="Blocks" data-v="16 · 40 × 60 m">Project</button><button type="button" aria-pressed="false" data-text="The ground as a surface: triangles, 1 m contours, every fifth one marked." data-k="Contours" data-v="5,267 strings">Surface</button><button type="button" aria-pressed="false" data-text="A closed solid between the ground and the floor of the cut, lifted out to show it." data-k="Volume" data-v="418,074 m³">Solid</button><button type="button" aria-pressed="false" data-text="Benches up from a toe string: 10 m high at 65°, with 8 m berms." data-k="Excavation" data-v="363,388 BCM">Bench</button><button type="button" aria-pressed="false" data-text="Click along any cross-section: distance and gradient for each leg, as a percent, in degrees and as 1 in n." data-k="Old highwall face" data-v="−75.4% · 37° · 1:1.33">Section</button></div>
           <h3>3D design</h3>
           <p data-cap>A pad at a set level, battered to the ground: cut in red, fill in blue.</p>
           <div class="kpis one">
@@ -444,10 +447,12 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
         <p>Our software moves fast. Every improvement goes straight into client work.</p>
       </div>
       <div class="log">
-        <article class="rv"><time datetime="2026-11-27">27 Nov 2026</time><h3>Realistic view</h3><p>Sun and shadows, sky, ground materials and loose rocks. Quality adapts to your graphics card.</p></article>
-        <article class="rv"><time datetime="2026-11-27">27 Nov 2026</time><h3>Dragline in detail</h3><p>Cladding, decks, handrails, walking gear, boom walkway, bucket teeth and chains.</p></article>
-        <article class="rv"><time datetime="2026-11-27">27 Nov 2026</time><h3>Aerial photo on the topo</h3><p>Drop an aerial photo onto the topo and see the design on the real ground.</p></article>
-        <article class="rv"><time datetime="2026-11-26">26 Nov 2026</time><h3>Dump within reach</h3><p>The dump limit follows the pad level anywhere within reach, and clearance is kept below the boom.</p></article>
+        <article class="rv"><time datetime="2026-12-02">2 Dec 2026</time><h3>Volume check</h3><p>Survey and design files in, a summary out: prime and remaining by block, with pictures and a PDF report.</p></article>
+        <article class="rv"><time datetime="2026-12-02">2 Dec 2026</time><h3>Stage cut</h3><p>Design shells cut into 1 to 12 stages, named ready for scheduling. Filter by stage, strip, block, seam, material or bench.</p></article>
+        <article class="rv"><time datetime="2026-12-02">2 Dec 2026</time><h3>Dragline section study</h3><p>Pass scenarios compared on cross-sections: swell per pass, rehandle and dig rates, with a PDF to sign off.</p></article>
+        <article class="rv"><time datetime="2026-12-01">1 Dec 2026</time><h3>Measure on sections</h3><p>Click along any cross-section for distance and gradient, as a percent, in degrees and as 1 in n.</p></article>
+        <article class="rv"><time datetime="2026-12-01">1 Dec 2026</time><h3>Dozer decision report</h3><p>Why this push grade, in a few sentences on one page, with true-scale sections behind it. Generate picks the lowest-cost design.</p></article>
+        <article class="rv"><time datetime="2026-12-01">1 Dec 2026</time><h3>Pads and ramps for the dragline</h3><p>Draw a pad at a level or a ramp from its toe on the model ground; the dig and dump keep to it.</p></article>
       </div>
     </div>
   </section>
