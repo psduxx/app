@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DUMC | Mining Engineering Consulting &amp; Mine Design, Queensland</title>
-<meta name="description" content="DUMC is a Queensland mining engineering consultancy for open-cut mines: dragline, drill and blast, truck and shovel and mid-term design, with our own 3D software." />
+<title>DUMC | AI-First Mining Engineering Consultancy, Queensland</title>
+<meta name="description" content="DUMC is an AI-first mining engineering consultancy in Queensland for open-cut mines: dragline, drill and blast, truck and shovel and mid-term design, with our own 3D software." />
 <link rel="canonical" href="https://dumc.com.au/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="DUMC" />
 <meta property="og:locale" content="en_AU" />
-<meta property="og:title" content="DUMC — Mine design that knows the machine" />
-<meta property="og:description" content="Dragline, drill &amp; blast, truck &amp; shovel and mid-term design consulting, with on-site support and our own 3D design software." />
+<meta property="og:title" content="DUMC — AI-first mine design that knows the machine" />
+<meta property="og:description" content="AI-first mining engineering: dragline, drill &amp; blast, truck &amp; shovel and mid-term design consulting, with on-site support and our own 3D design software." />
 <meta property="og:url" content="https://dumc.com.au/" />
 <meta property="og:image" content="https://dumc.com.au/assets/work/hero-realistic.jpg" />
 <meta name="theme-color" content="#0d1014" />
@@ -42,10 +42,10 @@
   "taxID": "50 695 871 482",
   "url": "https://dumc.com.au/",
   "email": "account@dumc.com.au",
-  "description": "Mining engineering consulting and on-site support for open-cut operations: dragline, drill and blast, truck and shovel, and mid-term design, backed by in-house mine design software.",
+  "description": "AI-first mining engineering consulting and on-site support for open-cut operations: dragline, drill and blast, truck and shovel, and mid-term design, backed by in-house mine design software built with AI.",
   "areaServed": { "@type": "Country", "name": "Australia" },
   "address": { "@type": "PostalAddress", "addressRegion": "QLD", "addressCountry": "AU" },
-  "knowsAbout": ["Dragline mine design", "Drill and blast design", "Truck and shovel mine design", "Mid-term mine planning", "On-site mining engineering support", "Pit water management"]
+  "knowsAbout": ["Artificial intelligence in mine design", "Dragline mine design", "Drill and blast design", "Truck and shovel mine design", "Mid-term mine planning", "On-site mining engineering support", "Pit water management"]
 }
 </script>
 <!-- DUMC Pty Ltd · ACN 695 871 482 · ABN 50 695 871 482 -->
@@ -108,6 +108,12 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .hero h1 em{font-style:normal;color:#f2a516}
 .hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#c4ccd4;max-width:520px;margin-bottom:30px}
 .hero .label{color:#f2a516}
+.ai-pill{display:flex;width:fit-content;align-items:center;gap:10px;margin-bottom:22px;padding:7px 14px 7px 12px;border:1px solid rgba(242,165,22,.55);border-radius:999px;background:rgba(11,14,18,.6);color:#e8ecef;font:500 .88rem var(--f-cond);letter-spacing:.4px;text-decoration:none;transition:border-color .2s,background .2s}
+.ai-pill b{color:#f2a516;font-weight:600}
+.ai-pill i{width:8px;height:8px;border-radius:50%;background:#f2a516;box-shadow:0 0 0 0 rgba(242,165,22,.6);animation:aipulse 2.4s ease-out infinite}
+.ai-pill:hover{border-color:#f2a516;background:rgba(11,14,18,.85)}
+@keyframes aipulse{0%{box-shadow:0 0 0 0 rgba(242,165,22,.55)}70%,100%{box-shadow:0 0 0 9px rgba(242,165,22,0)}}
+@media (prefers-reduced-motion:reduce){.ai-pill i{animation:none}}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .hero .btn.ghost{background:none;color:#e8ecef;border-color:#5b6672}
@@ -233,6 +239,30 @@ footer a{color:var(--muted)}
 footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;color:var(--muted);font-size:.92rem}footer .about strong{color:var(--ink)}
 
 /* reveal */
+/* story */
+#story{border-bottom:1px solid var(--rule)}
+.eras{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;padding:0;margin:0}
+.era{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--rule);border-radius:8px}
+.era figure{margin:0;position:relative;aspect-ratio:4/3;background:#111;overflow:hidden;border-radius:7px 7px 0 0}
+.era figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform 1.2s ease}
+.era.now figure img{filter:none}
+.era:hover figure img{transform:scale(1.04)}
+.era figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 8px;font:500 .7rem var(--f-num);color:#dfe4ea;text-shadow:0 1px 2px #000;background:linear-gradient(0deg,rgba(0,0,0,.88) 30%,rgba(0,0,0,0))}
+.era .when{display:block;font:500 .8rem var(--f-num);color:var(--muted);margin:18px 20px 0}
+.era h3{font-size:1.6rem;margin:4px 20px 8px}
+.era p{color:var(--muted);margin:0 20px 22px;font-size:.97rem}
+.era.now{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.era.now .when{color:var(--accent)}
+.era:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:calc(37.5% - 14px);z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ground);border:1px solid var(--rule2);color:var(--accent);font:600 .9rem var(--f-num)}
+.manifesto{margin-top:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;border-top:1px solid var(--rule);padding-top:30px}
+.manifesto p{font:600 clamp(1.4rem,2.6vw,2rem)/1.25 var(--f-cond);color:var(--ink);margin:0}
+.manifesto p strong{color:var(--accent);font-weight:700}
+.manifesto ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.manifesto li{color:var(--muted);padding-left:16px;border-left:2px solid var(--accent)}
+.manifesto li b{color:var(--ink)}
+.tm{margin-top:22px;font-size:.75rem;color:var(--faint)}
+@media (max-width:900px){.eras{grid-template-columns:1fr;gap:28px}.era:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-23px;transform:translateX(-50%)}.manifesto{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.era figure img{transition:none}.era:hover figure img{transform:none}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.steps .bar{transition:none}.tile,.btn{transition:none}}
@@ -244,6 +274,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   <div class="wrap">
     <a class="brand" href="#"><img src="favicon.svg" alt="" />DUMC</a>
     <nav aria-label="Main">
+      <a href="#story">Story</a>
       <a href="#consulting">Consulting</a>
       <a href="#software">Software</a>
       <a href="#new">What's new</a>
@@ -257,9 +288,10 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   <div class="hero">
     <video src="assets/work/hero-realistic.mp4" poster="assets/work/hero-realistic.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
     <div class="wrap">
-      <span class="label">DUMC · Open-cut mining engineering · Queensland</span>
+      <a class="ai-pill" href="#story"><i aria-hidden="true"></i>Pioneering AI in mine design <b>Our story →</b></a>
+      <span class="label">DUMC · AI-first mining engineering · Queensland</span>
       <h1>Mine design that <em>knows the machine.</em></h1>
-      <p class="lead">Consulting and on-site support, backed by our own 3D design software.</p>
+      <p class="lead">Consulting and on-site support, powered by AI and our own 3D design software.</p>
       <div class="cta">
         <a class="btn" href="#contact">Book a call</a>
         <a class="btn ghost" href="#software">Try the software ↓</a>
@@ -274,6 +306,44 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     </div>
     <span class="scroll-cue" aria-hidden="true">SCROLL ↓</span>
   </div>
+
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="label">Our story</span><h2>From drawing board to AI.</h2></div>
+        <p>Mine design has changed tools twice in eighty years. The first change made drawing faster. The second changes who does the drawing.</p>
+      </div>
+      <ol class="eras">
+        <li class="era rv">
+          <figure><img src="assets/story/1942-drawing-office.jpg" alt="Black and white photograph of a 1940s drawing office: rows of engineers at drafting boards under strip lights." loading="lazy" width="1200" height="900" /><figcaption>Drawing office, 1942 · NASA, public domain</figcaption></figure>
+          <span class="when">1940s – 1980s</span>
+          <h3>By hand</h3>
+          <p>Mine plans were drawn on drafting boards, line by line. One option took days. A change meant drawing it again.</p>
+        </li>
+        <li class="era rv">
+          <figure><img src="assets/story/1992-cad.jpg" alt="Black and white photograph from 1992 of a drafter at a computer workstation using computer-aided design." loading="lazy" width="960" height="720" /><figcaption>CAD drafter, 1992 · US Bureau of Labor Statistics, public domain</figcaption></figure>
+          <span class="when">1980s – today</span>
+          <h3>On screen</h3>
+          <p>CAD and mine planning packages such as AutoCAD, Vulcan and Minescape moved the drawing board onto a screen. The lines got faster, but the method barely changed: an engineer still draws strings and surfaces one at a time, one option at a time.</p>
+        </li>
+        <li class="era now rv">
+          <figure><img src="assets/work/sun/sun-16.jpg" alt="A dragline digging a block in an open-cut pit, drawn in our own software's realistic view." loading="lazy" width="1280" height="720" /><figcaption>Our software, 2026</figcaption></figure>
+          <span class="when">Now · DUMC</span>
+          <h3>With AI</h3>
+          <p>We pair mining engineers with the most capable AI available today. AI builds our software and works through the options with us. An engineer checks and signs every design.</p>
+        </li>
+      </ol>
+      <div class="manifesto rv">
+        <p><strong>DUMC is an AI-first mining consultancy,</strong> pioneering frontier AI in open-cut mine design.</p>
+        <ul>
+          <li><b>AI explores</b> more options than a person has time to draw.</li>
+          <li><b>The engineer decides,</b> checks and signs off.</li>
+          <li><b>New tools every week.</b> <a href="#new">See what shipped →</a></li>
+        </ul>
+      </div>
+      <p class="tm">AutoCAD, Vulcan and Minescape are trade marks of their owners and are named only as examples of their era.</p>
+    </div>
+  </section>
 
   <section id="consulting">
     <div class="wrap">
@@ -501,7 +571,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
 
 <footer>
   <div class="wrap about">
-    <p><strong>DUMC</strong> is a mining engineering consultancy in Queensland, Australia. We design open-cut mines — dragline, drill and blast, truck and shovel, and mid-term plans — and support them on site, with our own 3D mine design software.</p>
+    <p><strong>DUMC</strong> is an AI-first mining engineering consultancy in Queensland, Australia. We design open-cut mines — dragline, drill and blast, truck and shovel, and mid-term plans — and support them on site, with our own 3D mine design software. Engineers lead; AI does the heavy lifting.</p>
   </div>
   <div class="wrap">
     <span>© <span id="yr">2026</span> DUMC Pty Ltd · ACN 695 871 482 · ABN 50 695 871 482 · Queensland</span>
