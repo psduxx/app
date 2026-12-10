@@ -201,6 +201,14 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .log time{font:500 .75rem var(--f-num);color:var(--sel)}
 .log h3{font-size:1.25rem;margin:8px 0 6px}
 .log p{color:var(--muted);font-size:.93rem}
+.earlier{margin-top:14px}
+.earlier summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:600 .85rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:8px 2px}
+.earlier summary::-webkit-details-marker{display:none}
+.earlier summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--rule2);border-radius:50%;font:600 .8rem var(--f-num);color:var(--accent)}
+.earlier[open] summary::before{content:"−"}
+.earlier summary:hover{color:var(--ink)}
+.earlier .log{margin-top:8px}
+.earlier .log article{background:none}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;counter-reset:s}
@@ -517,13 +525,24 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
         <p>Our software moves fast. Every improvement goes straight into client work.</p>
       </div>
       <div class="log">
-        <article class="rv"><time datetime="2026-12-02">2 Dec 2026</time><h3>Volume check</h3><p>Survey and design files in, a summary out: prime and remaining by block, with pictures and a PDF report.</p></article>
-        <article class="rv"><time datetime="2026-12-02">2 Dec 2026</time><h3>Stage cut</h3><p>Design shells cut into 1 to 12 stages, named ready for scheduling. Filter by stage, strip, block, seam, material or bench.</p></article>
-        <article class="rv"><time datetime="2026-12-02">2 Dec 2026</time><h3>Dragline section study</h3><p>Pass scenarios compared on cross-sections: swell per pass, rehandle and dig rates, with a PDF to sign off.</p></article>
-        <article class="rv"><time datetime="2026-12-01">1 Dec 2026</time><h3>Measure on sections</h3><p>Click along any cross-section for distance and gradient, as a percent, in degrees and as 1 in n.</p></article>
-        <article class="rv"><time datetime="2026-12-01">1 Dec 2026</time><h3>Dozer decision report</h3><p>Why this push grade, in a few sentences on one page, with true-scale sections behind it. Generate picks the lowest-cost design.</p></article>
-        <article class="rv"><time datetime="2026-12-01">1 Dec 2026</time><h3>Pads and ramps for the dragline</h3><p>Draw a pad at a level or a ramp from its toe on the model ground; the dig and dump keep to it.</p></article>
+        <article class="rv"><time datetime="2026-12-10">10 Dec 2026</time><h3>Drill pattern design</h3><p>Holes set out on a grid from the drill limit or the last row's toes, with stab or pre-split holes at the final wall. Collars and toes export as CSV or DXF.</p></article>
+        <article class="rv"><time datetime="2026-12-10">10 Dec 2026</time><h3>Dragline landings</h3><p>Before the dragline walks on, a level landing is built and every position checked flat within 0.5 m. If it isn't, a dozer dresses it first.</p></article>
+        <article class="rv"><time datetime="2026-12-10">10 Dec 2026</time><h3>Prime, week by week</h3><p>Volume check builds a prime model from each week's scan: prime remaining above every dozer shell, and how much prime moved that week.</p></article>
+        <article class="rv"><time datetime="2026-12-10">10 Dec 2026</time><h3>Ramps, overhand or underhand</h3><p>Every 10% ramp shows where the dragline digs overhand or underhand. Export the run as slides, one picture a page, to flick through like an animation.</p></article>
+        <article class="rv"><time datetime="2026-12-09">9 Dec 2026</time><h3>Lowwall-side sequence</h3><p>Key through the strip first, then the blocks back. The pad goes in first, with an exit ramp tied into the ground and a catch bench under the spoil.</p></article>
+        <article class="rv"><time datetime="2026-12-08">8 Dec 2026</time><h3>Dragline scenarios, costed</h3><p>Swing, walking and cable moves counted in the hours. Scenarios side by side on fit, rehandle, BCM an hour, days and cost per BCM.</p></article>
       </div>
+      <details class="earlier">
+        <summary>Earlier: 1 – 2 Dec 2026</summary>
+        <div class="log">
+          <article><time datetime="2026-12-02">2 Dec 2026</time><h3>Volume check</h3><p>Survey and design files in, a summary out: prime and remaining by block, with pictures and a PDF report.</p></article>
+          <article><time datetime="2026-12-02">2 Dec 2026</time><h3>Stage cut</h3><p>Design shells cut into 1 to 12 stages, named ready for scheduling. Filter by stage, strip, block, seam, material or bench.</p></article>
+          <article><time datetime="2026-12-02">2 Dec 2026</time><h3>Dragline section study</h3><p>Pass scenarios compared on cross-sections: swell per pass, rehandle and dig rates, with a PDF to sign off.</p></article>
+          <article><time datetime="2026-12-01">1 Dec 2026</time><h3>Measure on sections</h3><p>Click along any cross-section for distance and gradient, as a percent, in degrees and as 1 in n.</p></article>
+          <article><time datetime="2026-12-01">1 Dec 2026</time><h3>Dozer decision report</h3><p>Why this push grade, in a few sentences on one page, with true-scale sections behind it. Generate picks the lowest-cost design.</p></article>
+          <article><time datetime="2026-12-01">1 Dec 2026</time><h3>Pads and ramps for the dragline</h3><p>Draw a pad at a level or a ramp from its toe on the model ground; the dig and dump keep to it.</p></article>
+        </div>
+      </details>
     </div>
   </section>
 
