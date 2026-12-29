@@ -12,7 +12,7 @@
 <meta property="og:title" content="DUMC — AI-first mine design that knows the machine" />
 <meta property="og:description" content="AI-first mining engineering: dragline, drill &amp; blast, truck &amp; shovel and mid-term design consulting, with on-site support and our own 3D design software." />
 <meta property="og:url" content="https://dumc.com.au/" />
-<meta property="og:image" content="https://dumc.com.au/assets/work/hero-realistic.jpg" />
+<meta property="og:image" content="https://dumc.com.au/assets/og.jpg" />
 <meta name="theme-color" content="#0d1014" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96" />
@@ -37,7 +37,7 @@
   "alternateName": ["DUMC Pty Ltd", "DUMC Mining Engineering"],
   "legalName": "DUMC Pty Ltd",
   "logo": "https://dumc.com.au/assets/icon-512.png",
-  "image": "https://dumc.com.au/assets/work/hero-realistic.jpg",
+  "image": "https://dumc.com.au/assets/og.jpg",
   "identifier": { "@type": "PropertyValue", "propertyID": "ACN", "value": "695 871 482" },
   "taxID": "50 695 871 482",
   "url": "https://dumc.com.au/",
@@ -52,7 +52,7 @@
 <style>
 :root{
   --ground:#0d1014;--chrome:#14191e;--panel:#181d23;--panel2:#20262d;--rule:#2a323b;--rule2:#3b4550;
-  --ink:#e8ecef;--muted:#9aa6b2;--faint:#6b7783;
+  --ink:#e8ecef;--muted:#9aa6b2;--faint:#8c98a4;
   --accent:#f2a516;--accent-ink:#1b1405;--accent-soft:#f2a5161f;--sel:#35d0f0;--ok:#5cc98a;--blue:#3d86c6;--pink:#e2457a;
   --f-ui:'Barlow',system-ui,'Segoe UI',sans-serif;--f-cond:'Barlow Condensed','Barlow',system-ui,sans-serif;--f-num:'JetBrains Mono',ui-monospace,Consolas,monospace;
   --vp:#0b0e12;
@@ -60,7 +60,7 @@
 }
 @media (prefers-color-scheme: light){:root{
   --ground:#f1f3f5;--chrome:#ffffff;--panel:#ffffff;--panel2:#eef1f4;--rule:#d9dee3;--rule2:#bcc4cc;
-  --ink:#151b22;--muted:#4f5b67;--faint:#7a8591;--accent:#a86500;--accent-ink:#fff;--accent-soft:#c97c0018;--sel:#007a9c;--ok:#1f8a4c;color-scheme:light}}
+  --ink:#151b22;--muted:#4f5b67;--faint:#5f6a76;--accent:#a86500;--accent-ink:#fff;--accent-soft:#c97c0018;--sel:#007a9c;--ok:#1f8a4c;color-scheme:light}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased}
@@ -94,19 +94,24 @@ nav a{color:var(--muted);text-decoration:none;font:600 .92rem var(--f-cond);lett
 nav a:hover,nav a.on{color:var(--ink)}
 nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent)}
 header .btn{padding:9px 16px;font-size:.88rem}
-@media (max-width:820px){nav{display:none}header .btn{margin-left:auto}}
+.menu{display:none}
+@media (max-width:820px){nav{display:none}header .wrap{gap:12px}header .btn{margin-left:auto}.menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);font-size:1.4rem;cursor:pointer}header:not(.solid) .menu{color:#e8ecef}header.open nav{display:grid;gap:0;position:absolute;inset:64px 0 auto;padding:4px 20px 14px;background:var(--chrome);border-bottom:1px solid var(--rule)}header.open nav a{padding:13px 0;font-size:1.05rem}}
 header:not(.solid) .brand,header:not(.solid) nav a{color:#e8ecef}
 header:not(.solid) nav a{opacity:.8}
 header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 
-/* hero */
-.hero{position:relative;min-height:min(100vh,900px);display:flex;align-items:flex-end;overflow:hidden;background:var(--vp);color:#e8ecef}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,18,.92) 0%,rgba(11,14,18,.7) 42%,rgba(11,14,18,.05) 75%),linear-gradient(0deg,rgba(11,14,18,.95) 0%,rgba(11,14,18,0) 40%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:72px;padding-top:120px}
-.hero h1{font-size:clamp(2.8rem,7.4vw,6rem);font-weight:700;letter-spacing:-.5px;max-width:11ch;margin:18px 0 22px}
+/* hero: a rendered film of the dig, with sections cut through it live */
+.hero{position:relative;min-height:min(100vh,900px);min-height:min(100svh,max(900px,50vw));display:flex;align-items:flex-end;overflow:hidden;background:var(--vp);color:#e8ecef;--accent:#f2a516}
+.dig{position:absolute;top:-3.5%;right:0;height:100%;aspect-ratio:16/9;--sel:#7fe3ff}
+.dig img,.dig video,.dig canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.dig canvas{cursor:crosshair;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,14,18,.9) 0%,rgba(11,14,18,.66) 32%,rgba(11,14,18,0) 58%),linear-gradient(0deg,rgba(11,14,18,.7) 0%,rgba(11,14,18,0) 26%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:56px;padding-top:110px;pointer-events:none}
+.hero .wrap>*{pointer-events:auto;max-width:480px}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:700;letter-spacing:-.5px;margin:16px 0 18px}
+.hero .wrap>h1{width:fit-content;max-width:none}
 .hero h1 em{font-style:normal;color:#f2a516}
-.hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#c4ccd4;max-width:520px;margin-bottom:30px}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#e8ecef;max-width:440px;margin-bottom:26px}
 .hero .label{color:#f2a516}
 .ai-pill{display:flex;width:fit-content;align-items:center;gap:10px;margin-bottom:22px;padding:7px 14px 7px 12px;border:1px solid rgba(242,165,22,.55);border-radius:999px;background:rgba(11,14,18,.6);color:#e8ecef;font:500 .88rem var(--f-cond);letter-spacing:.4px;text-decoration:none;transition:border-color .2s,background .2s}
 .ai-pill b{color:#f2a516;font-weight:600}
@@ -117,16 +122,38 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .hero .btn.ghost{background:none;color:#e8ecef;border-color:#5b6672}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
 .chips a{font:600 .85rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;color:#c4ccd4;text-decoration:none;border:1px solid #3b4550;border-radius:999px;padding:7px 14px;background:rgba(11,14,18,.5);transition:border-color .2s,color .2s}
 .chips a:hover{border-color:#f2a516;color:#fff}
-.scroll-cue{position:absolute;right:24px;bottom:28px;z-index:1;font:500 .75rem var(--f-num);color:#8e9aa6;writing-mode:vertical-rl;letter-spacing:2px}
-@media (max-width:640px){.hero video,.hero .poster{height:52%;object-position:86% 50%}.hero::after{background:linear-gradient(0deg,rgb(11,14,18) 0%,rgb(11,14,18) 55%,rgba(11,14,18,0) 71%,rgba(11,14,18,0) 84%,rgba(11,14,18,.5) 100%)}.scroll-cue{display:none}}
+.sect{position:absolute;z-index:1;right:max(20px,calc((100% - 1140px)/2));bottom:26px;width:min(520px,42vw);padding:10px 14px 6px;border:1px solid rgba(127,227,255,.28);border-radius:8px;background:rgba(11,14,18,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .6s}
+.sect.wait{opacity:0;visibility:hidden}
+.sect-top{display:flex;align-items:center;gap:9px;font:600 .82rem/1 var(--f-cond);letter-spacing:1.1px;text-transform:uppercase;color:#e8ecef;white-space:nowrap}
+.sect-top b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#7fe3ff;color:#062029;font:600 .78rem/1 var(--f-num);letter-spacing:0}
+.sect-top .r{margin-left:auto;display:flex;align-items:center;gap:12px;font:500 .82rem/1 var(--f-num);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;color:#c4ccd4}
+.sect-top .r i{font:600 .82rem/1 var(--f-cond);letter-spacing:1.1px;text-transform:uppercase;font-style:normal;color:#f2a516}
+.sect-top .r span:last-child{min-width:4.2em;text-align:right}
+.sect canvas{display:block;width:100%;aspect-ratio:224/54;margin:6px 0 2px}
+.sect-foot{display:flex;align-items:center;gap:10px}
+.sect-foot button{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #4a5560;background:none;color:#e8ecef;font-size:.62rem;line-height:1;cursor:pointer;padding:0}
+.sect-foot button:hover{border-color:#7fe3ff}
+.sect-foot input{flex:1;min-width:0;height:24px;padding:0;margin:0;border:0;background:none;accent-color:#7fe3ff}
+.sect-foot small,.sect-foot label{flex:none;font:500 .7rem/1.25 var(--f-num);color:#a3aeb9}.sect-foot label{color:#cfe9f2}
+@media (max-width:900px){
+.hero{display:block;min-height:0;padding-top:56px}
+.dig{position:relative;height:auto;width:100%;aspect-ratio:1440/1100}
+.hero::after{display:none}
+.sect{position:relative;right:auto;bottom:auto;width:auto;margin:-26px 16px 0;padding:10px 12px 8px}
+.hero .wrap{padding-top:26px;padding-bottom:44px}
+.hero .wrap>*{max-width:none}
+}
+@media (max-width:900px) and (max-height:500px){.dig{width:auto;height:calc(100svh - 56px);margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}}
+@media (min-width:600px) and (max-width:900px) and (min-height:600px){.hero{display:flex;flex-direction:column;align-items:stretch}.hero .wrap{order:-1;padding-bottom:0}}
+@media (min-width:1200px) and (max-height:800px){.hero .wrap{padding-top:84px;padding-bottom:32px}.hero h1{font-size:clamp(2.6rem,5vw,4.2rem)}.chips{margin-top:22px}}
+@media (max-width:420px){.sect-top{letter-spacing:.6px}.sect-top .r{gap:8px;font-size:.76rem}.sect-foot small span{display:block}}
 
 /* consulting tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media (max-width:980px){.tiles{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:0;padding:20px}.tile svg{width:34px;height:34px;margin:10px 0}.tile ul{max-height:120px;opacity:1}.tile .plus{display:none}}
 .tile{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:26px 22px 22px;cursor:pointer;min-height:250px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;text-align:left;color:inherit;font:inherit}
 .tile:hover,.tile.open{border-color:var(--accent);transform:translateY(-3px)}
 .tile .n{font:500 .8rem var(--f-num);color:var(--faint)}
@@ -138,6 +165,7 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .tile li{font:500 .78rem var(--f-num);border:1px solid var(--rule2);border-radius:3px;padding:3px 7px;color:var(--ink)}
 .tile .plus{position:absolute;top:20px;right:20px;width:22px;height:22px;border:1px solid var(--rule2);border-radius:50%;display:grid;place-items:center;font:500 .9rem var(--f-num);color:var(--muted);transition:transform .25s}
 .tile:hover .plus,.tile.open .plus{transform:rotate(45deg);color:var(--accent);border-color:var(--accent)}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:0;padding:20px}.tile svg{width:34px;height:34px;margin:10px 0}.tile ul{max-height:120px;opacity:1}.tile .plus{display:none}}
 .modes{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;color:var(--muted);font-size:.95rem}
 .modes b{color:var(--ink);font-weight:600}
 .modes span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:9px;vertical-align:1px}
@@ -149,28 +177,35 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .tabs button{flex:none;font:600 .95rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .tabs button[aria-selected=true]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
 .tabs .new{font:600 .62rem var(--f-num);letter-spacing:.5px;padding:2px 5px;border-radius:3px;background:var(--sel);color:#04232b}
+@media (prefers-color-scheme:light){.tabs .new{color:#fff}}
+@media (max-width:600px){.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{justify-content:center;padding:12px 8px}}
 .app{display:grid;grid-template-columns:1fr 300px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
 @media (max-width:900px){.app{grid-template-columns:1fr}}
-.stage{position:relative;background:var(--vp);aspect-ratio:16/9;overflow:hidden;user-select:none}
+.stage{position:relative;background:var(--vp);width:100%;aspect-ratio:16/9;min-height:100%;overflow:hidden;user-select:none}
 .stage>img,.stage>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .stage.paper{background:#dfe4e8}
-.stage .zoom{position:absolute;right:12px;bottom:12px;font:600 .78rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:#e8ecef;background:rgba(11,14,18,.82);border:1px solid #3b4550;border-radius:4px;padding:7px 12px}
-.stage .zoom:hover{border-color:#f2a516;color:#fff}
-.stage.paper>img{padding:12px;box-sizing:border-box;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.stage>img[data-full]{cursor:zoom-in}
+.side .zoom{align-self:flex-start;font:600 .82rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:var(--accent)}
+.side .zoom:hover{text-decoration:underline}
+.stage.paper>.sheet{padding:12px;box-sizing:border-box;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .stage .hud{position:absolute;left:14px;top:12px;font:500 .78rem/1.3 var(--f-num);color:#8e9aa6;pointer-events:none}
-#sunStage .hud{color:#e8ecef;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+#sunStage .hud,#lvStage .hud{color:#e8ecef;text-shadow:0 1px 6px rgba(0,0,0,.75)}
 .stage .hud b{display:block;font:500 clamp(1.4rem,3vw,2.2rem)/1.15 var(--f-num);color:#e8ecef}
 .stage .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:500 .76rem var(--f-num);color:#c4ccd4;background:rgba(11,14,18,.75);border:1px solid #2f3741;border-radius:999px;padding:6px 14px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
+@media (max-width:600px){#p-drill .stage{aspect-ratio:1/1}#p-drill .stage>img:not(.sheet):not(:last-of-type){object-fit:cover;object-position:left}.side .zoom{padding:13px 0;margin:-13px 0}}
 .side{padding:24px;display:flex;flex-direction:column;gap:16px;border-left:1px solid var(--rule)}
 @media (max-width:900px){.side{border-left:0;border-top:1px solid var(--rule)}}
 .side h3{font-size:1.7rem}
 .side p{color:var(--muted);font-size:.98rem}
 .kpis{display:grid;gap:10px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:480px){.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child:nth-child(odd){grid-column:1/-1}}
 .kpi{border-left:2px solid var(--accent);padding:2px 0 2px 12px}
-.kpi small{display:block;font:600 .72rem var(--f-cond);letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.kpi small{display:block;font:600 .88rem/1.35 var(--f-cond);letter-spacing:.4px;color:var(--muted)}
 .kpi span{font:500 1.15rem var(--f-num);font-variant-numeric:tabular-nums}
+@media (max-width:480px){.kpi span{font-size:1.05rem}}
+@media (max-width:380px){.kpi span{font-size:.9rem}}
+@media (min-width:481px) and (max-width:900px){#p-water .kpis{grid-template-columns:auto auto auto}}
 .kpi.a{border-color:#d9822b}.kpi.b{border-color:var(--blue)}.kpi.l{border-color:var(--pink)}
 .side .note{font-size:.8rem;color:var(--faint);margin-top:auto}
 [hidden]{display:none!important}
@@ -190,12 +225,15 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .seg{display:inline-flex;border:1px solid var(--rule2);border-radius:4px;overflow:hidden;align-self:flex-start}
 .seg button{font:600 .82rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;background:none;border:0;color:var(--muted);padding:7px 12px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--panel2);color:var(--ink)}
-.seg.many{flex-wrap:wrap}
+.seg.many{display:flex;flex-wrap:wrap;align-self:stretch;max-width:520px}
+.seg.many button{flex:1 1 auto;padding:7px;letter-spacing:.6px;white-space:nowrap}
 .kpis.one{grid-template-columns:1fr}
 /* video scrubber */
 .scrub{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:10px 14px;background:linear-gradient(0deg,rgba(11,14,18,.85),rgba(11,14,18,0))}
 .scrub button{width:32px;height:32px;border-radius:50%;border:1px solid #5b6672;background:rgba(11,14,18,.6);color:#e8ecef;cursor:pointer;font-size:.75rem}
 .scrub input{width:100%;accent-color:#f2a516}
+.stage.bar>video{height:calc(100% - 52px)}.stage.bar>.scrub{background:none}
+@media (max-width:900px){.stage.bar{aspect-ratio:auto;min-height:0}.stage.bar>video{position:static;display:block;height:auto;aspect-ratio:16/9}.stage.bar>.scrub{position:static;background:var(--vp)}}
 
 /* what's new */
 .log{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -205,14 +243,19 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .log time{font:500 .75rem var(--f-num);color:var(--sel)}
 .log h3{font-size:1.25rem;margin:8px 0 6px}
 .log p{color:var(--muted);font-size:.93rem}
+.log .go{margin:2px 0 -10px;padding:10px 12px 10px 0;border:0;background:none;color:var(--accent);font:600 .85rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.log .go:hover{text-decoration:underline}
 .earlier{margin-top:14px}
 .earlier summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:600 .85rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:8px 2px}
 .earlier summary::-webkit-details-marker{display:none}
 .earlier summary::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--rule2);border-radius:50%;font:600 .8rem var(--f-num);color:var(--accent)}
 .earlier[open] summary::before{content:"−"}
 .earlier summary:hover{color:var(--ink)}
-.earlier .log{margin-top:8px}
-.earlier .log article{background:none}
+.past{list-style:none;margin:8px 0 0;padding:0;columns:3;column-gap:28px}
+.past li{display:flex;gap:14px;align-items:baseline;break-inside:avoid;padding:9px 0;border-top:1px solid var(--rule)}
+.past time{flex:none;width:4.2em;font:500 .75rem var(--f-num);color:var(--sel)}
+@media (max-width:900px){.past{columns:2}}
+@media (max-width:560px){.past{columns:1}}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;counter-reset:s}
@@ -233,6 +276,7 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .big-mail{display:inline-block;font:600 clamp(1.5rem,3.6vw,2.6rem) var(--f-cond);color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);margin:22px 0 14px;word-break:break-all}
 .big-mail:hover{color:var(--accent)}
 form{display:grid;gap:14px}
+form .btn{justify-content:center}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:520px){.two{grid-template-columns:1fr}}
 label{display:grid;gap:6px;font:600 .8rem var(--f-cond);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
@@ -279,6 +323,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.steps .bar{transition:none}.tile,.btn{transition:none}}
 </style>
+<noscript><style>.rv{opacity:1;transform:none}.sect{display:none}</style></noscript>
 </head>
 <body>
 
@@ -293,20 +338,30 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn" href="#contact">Book a call</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <video src="assets/work/hero-realistic.mp4" poster="assets/work/hero-realistic.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hero" id="hero">
+    <div class="dig" id="dig">
+      <picture><source media="(max-width:900px)" srcset="assets/hero/dig-m.jpg" /><img src="assets/hero/dig.jpg" alt="Rendered cut-away of an open-cut strip mine: a dragline digs down to the black coal seam and swings the spoil across the pit." fetchpriority="high" width="2560" height="1440" /></picture>
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source media="(max-width:900px)" src="assets/hero/dig-m.mp4" type="video/mp4" /><source media="(min-width:1930px), (min-resolution:1.9dppx), (-webkit-min-device-pixel-ratio:1.9)" src="assets/hero/dig.mp4" type="video/mp4" /><source src="assets/hero/dig-hd.mp4" type="video/mp4" /></video>
+      <canvas id="digLines" aria-hidden="true"></canvas>
+    </div>
+    <div class="sect wait" id="sect">
+      <div class="sect-top"><b id="sectN">6</b>Section <span class="r"><i id="sectP">Key</i><span id="sectV">0 BCM</span><span id="sectH">0.0 h</span></span></div>
+      <canvas id="sectView" role="img" aria-label="Cross-section through the dig, redrawn as the dragline works: highwall on the left, coal seam on the floor, spoil at 37 degrees on the right."></canvas>
+      <div class="sect-foot"><button type="button" id="sectPlay" aria-label="Pause">&#10074;&#10074;</button><label for="sectY">Move the cut</label><input type="range" id="sectY" min="182" max="400" step="1" value="236" aria-label="Move the section along the strip" aria-valuetext="Section 6" /><small><span>Time-lapse,</span> example strip</small></div>
+    </div>
     <div class="wrap">
       <a class="ai-pill" href="#story"><i aria-hidden="true"></i>Pioneering AI in mine design <b>Our story →</b></a>
       <span class="label">DUMC · AI-first mining engineering · Queensland</span>
-      <h1>Mine design that <em>knows the machine.</em></h1>
+      <h1>Mine design <br />that <em>knows <br />the machine.</em></h1>
       <p class="lead">Consulting and on-site support, powered by AI and our own 3D design software.</p>
       <div class="cta">
         <a class="btn" href="#contact">Book a call</a>
-        <a class="btn ghost" href="#software">Try the software ↓</a>
+        <a class="btn ghost" href="#software">See the software ↓</a>
       </div>
       <div class="chips" aria-label="Disciplines">
         <a href="#consulting" data-tile="0">Dragline</a>
@@ -316,7 +371,6 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
         <a href="#consulting" data-tile="4">On-site support</a>
       </div>
     </div>
-    <span class="scroll-cue" aria-hidden="true">SCROLL ↓</span>
   </div>
 
   <section id="story">
@@ -336,13 +390,13 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
           <figure><img src="assets/story/1992-cad.jpg" alt="Black and white photograph from 1992 of a drafter at a computer workstation using computer-aided design." loading="lazy" width="960" height="720" /><figcaption>CAD drafter, 1992 · US Bureau of Labor Statistics, public domain</figcaption></figure>
           <span class="when">1980s – today</span>
           <h3>On screen</h3>
-          <p>CAD and mine planning packages such as AutoCAD, Vulcan and Minescape moved the drawing board onto a screen. The lines got faster, but the method barely changed: an engineer still draws strings and surfaces one at a time, one option at a time.</p>
+          <p>CAD and mine planning packages such as AutoCAD, Vulcan and Minescape put the drawing board on a screen. Drawing got faster, but it was still one option at a time.</p>
         </li>
         <li class="era now rv">
-          <figure><img src="assets/work/coal/coal-story.jpg" alt="A dragline on its bench beside a strip dug down to the black coal floor, drawn in our own software's realistic view." loading="lazy" width="1200" height="900" /><figcaption>Our software, 2026</figcaption></figure>
+          <figure><img src="assets/work/coal/story.jpg" alt="A dragline digs a strip down to the black coal in low sun, the spoil lying back at its natural slope beside it: a design from our software, drawn as a picture." loading="lazy" width="1200" height="900" /><figcaption>Designed in our software, 2026</figcaption></figure>
           <span class="when">Now · DUMC</span>
           <h3>With AI</h3>
-          <p>We pair mining engineers with the most capable AI available today. AI builds our software and works through the options with us. An engineer checks and signs every design.</p>
+          <p>We pair mining engineers with the most capable AI available today. AI builds our software and works through the options with us.</p>
         </li>
       </ol>
       <div class="manifesto rv">
@@ -350,7 +404,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
         <ul>
           <li><b>AI explores</b> more options than a person has time to draw.</li>
           <li><b>The engineer decides,</b> checks and signs off.</li>
-          <li><b>New tools every week.</b> <a href="#new">See what shipped →</a></li>
+          <li><b>New tools every week.</b> <a href="#new">See what's new →</a></li>
         </ul>
       </div>
       <p class="tm">AutoCAD, Vulcan and Minescape are trade marks of their owners and are named only as examples of their era.</p>
@@ -400,8 +454,8 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   <section id="software">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="label">Software</span><h2>Our software, live.</h2></div>
-        <p>Built in-house and used on every job. Pick a tool and drive it.</p>
+        <div><span class="label">Software</span><h2>Our software at work.</h2></div>
+        <p>Built in-house for our own work. Pick a tool and see what it does.</p>
       </div>
 
       <div class="tabs rv" role="tablist" aria-label="Software tools">
@@ -416,7 +470,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       <!-- Realistic view -->
       <div class="app pane" role="tabpanel" id="p-real" aria-labelledby="t-real" hidden>
         <div class="stage" id="sunStage">
-          <img id="sunImg" src="assets/work/sun/sun-16.jpg" alt="A dragline in an open-cut pit drawn in our software's realistic view, with sun, shadows, soil, rock and spoil." />
+          <img id="sunImg" src="assets/work/sun/sun-16.jpg" alt="A dragline on a strip in our software's realistic view: black coal open beside the highwall, fresh spoil in rows, old spoil behind, and long shadows." />
           <div class="hud">TIME OF DAY<b id="sunHud">16:00</b></div>
           <div class="sun" id="sunCtl">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -428,113 +482,115 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
           <div class="seg own" id="sunSeg" role="group" aria-label="View"><button type="button" aria-pressed="true">Realistic</button><button type="button" aria-pressed="false">Standard</button></div>
           <h3>Realistic view</h3>
           <p>The same design, drawn the way the ground looks. Drag the sun and watch the shadows move.</p>
-          <div class="kpis">
-            <div class="kpi"><small>Light</small><span>sun · sky · shadows</span></div>
-            <div class="kpi"><small>Ground</small><span>soil · rock · spoil</span></div>
-            <div class="kpi"><small>Quality</small><span>fits your graphics card</span></div>
-          </div>
-          <p class="note">Real output from our software on an example pit.</p>
+          <p class="note">Real output from our software on a made-up strip.</p>
         </div>
       </div>
 
       <!-- Live level -->
       <div class="app pane" role="tabpanel" id="p-level" aria-labelledby="t-level" hidden>
         <div class="stage" id="lvStage">
-          <img id="lvImg" src="assets/work/level/07.jpg" alt="3D surface of an open-cut pit with a level plane cutting through it; the flooded part is shown in blue with the intersection line in pink." />
-          <div class="hud">LEVEL · RL<b id="lvRl">317.2</b></div>
-          <div class="lvl-track" id="lvTrack" role="slider" tabindex="0" aria-label="Level RL" aria-valuemin="292" aria-valuemax="342.4" aria-valuenow="317.2">
+          <img id="lvImg" draggable="false" src="assets/work/level/07.jpg" alt="3D surface of an open-cut pit with a level plane cutting through it; the flooded part is shown in blue with the intersection line in pink." />
+          <div class="hud">LEVEL · RL<b id="lvRl">94.0</b></div>
+          <div class="lvl-track" id="lvTrack" role="slider" tabindex="0" aria-label="Level RL" aria-valuemin="66" aria-valuemax="122" aria-valuenow="94">
             <div class="lvl-fill" id="lvFill"></div><div class="lvl-knob" id="lvKnob"></div>
           </div>
-          <div class="hint" id="lvHint">drag up or down</div>
+          <div class="hint" id="lvHint">drag the white knob</div>
         </div>
         <div class="side">
           <h3>Live level</h3>
           <p>Drag a level through a surface. Volumes and the line where they meet update as you drag.</p>
           <div class="kpis">
-            <div class="kpi a"><small>Above · m³</small><span id="lvAbove">9,922,121</span></div>
-            <div class="kpi b"><small>Below · m³</small><span id="lvBelow">3,914,772</span></div>
-            <div class="kpi l"><small>Intersection</small><span id="lvLine">5,970.1 m</span></div>
+            <div class="kpi a"><small>Above · m³</small><span id="lvAbove">21,751,936</span></div>
+            <div class="kpi b"><small>Below · m³</small><span id="lvBelow">3,017,115</span></div>
+            <div class="kpi l"><small>Intersection</small><span id="lvLine">4,364.0 m</span></div>
           </div>
-          <p class="note">Real output from our software on an example pit.</p>
+          <p class="note">Real output from our software on a made-up pit.</p>
         </div>
       </div>
 
       <!-- Dragline -->
       <div class="app pane rv" role="tabpanel" id="p-drag" aria-labelledby="t-drag">
         <div class="stage">
-          <img src="assets/work/coal/coal-dragline.jpg" alt="A walking dragline on its bench beside a strip dug down to the black coal floor, with the spoil in rows along the old void, in low afternoon sun." width="1600" height="900" />
-          <video src="assets/work/dragline-pass.mp4" poster="assets/work/dragline-pass.jpg" muted loop playsinline preload="none" hidden aria-label="A dragline on its bench digs a block bucket by bucket: it drags the bucket full, swings across and dumps, and the spoil heap grows."></video>
-          <video src="assets/work/dragline-machine.mp4" poster="assets/work/dragline-machine.jpg" style="background:linear-gradient(#dfe9f2,#e9edee 50%,#f4f1ea)" muted loop playsinline preload="none" aria-label="A detailed 3D walking dragline that takes itself apart into labelled parts and puts itself back together." hidden></video>
-          <img src="assets/work/dragline-gantt.jpg" alt="Dragline block schedule with a Gantt chart." loading="lazy" hidden />
-          <div class="scrub" hidden><button type="button" aria-label="Pause">❚❚</button><input type="range" min="0" max="1000" value="0" aria-label="Scrub through the video" /></div>
+          <img src="assets/work/coal/strip.jpg" data-full="assets/work/coal/strip-full.jpg" alt="A walking dragline on its pad above a strip dug down to the black coal, the highwall on the left and the broken rock lying back at 37 degrees on the right, in low afternoon sun." loading="lazy" width="1920" height="1080" />
+          <img src="assets/work/dragline-sections.jpg" data-full="assets/work/dragline-sections-full.jpg" alt="Four cross-sections through neighbouring blocks of a dragline strip: coal exposed, digging, the dragline on its pad, and the next block. The key is orange, the block yellow and the spoil blue." loading="lazy" width="1920" height="1080" hidden />
+          <img src="assets/work/dragline-schedule.jpg" data-full="assets/work/dragline-schedule-full.jpg" alt="Twelve blocks along a second made-up strip, coloured on the ground before digging: seven grey for finished, the eighth orange for being dug. Below, a table and a Gantt chart with the volume and start date of each block." loading="lazy" width="1920" height="1080" hidden />
+          <video src="assets/work/dragline-parts.mp4" poster="assets/work/dragline-parts.jpg" data-full="assets/work/dragline-parts-full.jpg" muted loop playsinline preload="none" aria-label="A walking dragline in low sun comes apart into fifteen named parts, from the tub to the bucket, and goes back together." hidden></video>
+          <div class="scrub" hidden><button type="button" aria-label="Pause">❚❚</button><input type="range" min="0" max="1000" value="0" aria-label="Take the dragline apart" /></div>
         </div>
         <div class="side">
-          <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-text="The auto sequence digs the strip block by block, key then block, down to the coal. Spoil goes in rows into the old void." data-k="Strip · prime moved" data-v="4 blocks · 327,475 BCM">Coal</button><button type="button" aria-pressed="false" data-text="Place the machine, draw the dig and the dump. It digs until the dump is full, within its real reach." data-k="This pass · prime" data-v="63,524 BCM">Pass</button><button type="button" aria-pressed="false" data-text="A detailed walking dragline that takes itself apart into labelled parts and puts itself back together." data-k="Boom · radius" data-v="99 m · 90 m">Machine</button><button type="button" aria-pressed="false" data-text="Every block in digging order on a Gantt chart, with its volume and start date." data-k="Schedule" data-v="34 blocks · 38 days">Schedule</button></div>
+          <div class="seg many" role="group" aria-label="View"><button type="button" aria-pressed="true" data-text="A strip dug block by block, key then block, down to the coal. Beside it the broken rock lies back at 37°." data-k="Each block · prime" data-v="54,961 BCM">Coal</button><button type="button" aria-pressed="false" data-text="Sections drawn from the software's surfaces: the key, the block, the coal and where the spoil lands." data-k="Each block · rehandle" data-v="6,280 BCM · 11%">Sections</button><button type="button" aria-pressed="false" data-text="Blocks of a second made-up strip in digging order. The colours lie on the undug ground: grey is done, orange is being dug." data-k="Schedule" data-v="12 blocks · 24 days">Schedule</button><button type="button" aria-pressed="false" data-text="A walking dragline, part by part. Drag the bar to take it apart." data-k="Boom · radius" data-v="99 m · 90 m">Machine</button></div>
           <h3>Dragline</h3>
-          <p data-cap>The auto sequence digs the strip block by block, key then block, down to the coal. Spoil goes in rows into the old void.</p>
+          <p data-cap>A strip dug block by block, key then block, down to the coal. Beside it the broken rock lies back at 37°.</p>
           <div class="kpis one">
-            <div class="kpi"><small data-capk>Strip · prime moved</small><span data-capv>4 blocks · 327,475 BCM</span></div>
+            <div class="kpi"><small data-capk>Each block · prime</small><span data-capv>54,961 BCM</span></div>
           </div>
-          <p class="note">Real output on an example pit. Videos sped up: each bucket shown stands for about 300. Example machine; set to your fleet on each job.</p>
+          <a class="zoom" href="assets/work/coal/strip-full.jpg" target="_blank" rel="noopener" aria-label="Open full size, in a new tab">Open full size ↗</a>
+          <p class="note">Made-up strips, worked out in our software. The coal and machine views are rendered from its model.</p>
         </div>
       </div>
 
       <!-- Drill & blast -->
       <div class="app pane" role="tabpanel" id="p-drill" aria-labelledby="t-drill" hidden>
         <div class="stage paper">
-          <img src="assets/work/drill/design-sheet.jpg" data-full="assets/work/drill/design-sheet-full.jpg" alt="An A1 drill design sheet: 236 numbered holes with their depths inside a green drill limit, block lines and 1 m contours on a hillshade, the title block with the DUMC logo, the legend and a sign-off table." loading="lazy" width="1800" height="1271" />
-          <img src="assets/work/drill/exclusion-map.jpg" data-full="assets/work/drill/exclusion-map-full.jpg" alt="An A3 blast exclusion map: 300, 350, 600 and 1000 m rings around the blast, the fume corridor downwind, and four blast guards on the haul roads: two at the 600 m ring and two downwind at the 1000 m ring." loading="lazy" width="1800" height="1273" hidden />
-          <a class="zoom" href="assets/work/drill/design-sheet-full.jpg" target="_blank" rel="noopener">Open full size ↗</a>
+          <img src="assets/work/drill/sentence.jpg" data-full="assets/work/drill/sentence-full.jpg" alt="A window with a typed sentence and the settings read from it, beside a bench with 79 angled, labelled drill holes inside the outline of Block 1." loading="lazy" width="1920" height="1080" />
+          <img src="assets/work/drill/one-blast.jpg" data-full="assets/work/drill/one-blast-full.jpg" alt="A window with the figures, checks and files of one blast, all ticked, beside a plan of 177 holes inside a green drill limit with a labelled offset on each side." loading="lazy" width="1920" height="1080" hidden />
+          <img src="assets/work/drill/limit.jpg" data-full="assets/work/drill/limit-full.jpg" alt="Tilted view of a bench with the drill limit in green, the drill prep outline in dashed blue and the holes inside, beside the window where the lines were dropped." loading="lazy" width="1920" height="1080" hidden />
+          <img src="assets/work/drill/face-burden.jpg" data-full="assets/work/drill/face-burden-full.jpg" alt="Front-row drill holes along a curved bench face above a coal seam. Five holes too close to the face are ringed in red with their distances; a window beside shows hole A01 at 4.54 m." loading="lazy" width="1920" height="1080" hidden />
+          <img src="assets/work/drill/design-sheet.jpg" data-full="assets/work/drill/design-sheet-full.jpg" alt="An A1 drill design sheet: 236 numbered holes with their depths inside a green drill limit, block lines and 1 m contours on a hillshade, the title block with the DUMC logo, the legend and a sign-off table." loading="lazy" width="1800" height="1271" class="sheet" hidden />
+          <img src="assets/work/drill/exclusion-map.jpg" data-full="assets/work/drill/exclusion-map-full.jpg" alt="An A3 blast exclusion map: 300, 350, 600 and 1,000 m rings around the blast, the fume corridor downwind, and four blast guards on the haul roads: two at the 600 m ring and two downwind at the 1,000 m ring." loading="lazy" width="1800" height="1273" class="sheet" hidden />
+          <img src="assets/work/drill/summary.jpg" data-full="assets/work/drill/summary-full.jpg" alt="Four pages of a drill design summary: shot design parameters, face burden, a cross-section, and a large page with estimated vibration rings on an aerial view of an example mine." loading="lazy" width="1920" height="1080" hidden />
         </div>
         <div class="side">
-          <div class="seg" role="group" aria-label="Sheet"><button type="button" aria-pressed="true" data-text="Draw the drill limit and the pattern lays itself out. The A1 sheet carries hole IDs, depths, contours, legend and title block, ready to sign." data-k="Holes · metres drilled" data-v="236 · 5,478 m">Design sheet</button><button type="button" aria-pressed="false" data-text="The exclusion and fume map from the same blast: zones from its edge, the fume corridor from the wind, and blast guards where the roads cross." data-k="Zones" data-v="300 · 350 · 600 · 1000 m">Exclusion map</button></div>
+          <div class="seg many" role="group" aria-label="View"><button type="button" aria-pressed="true" data-text="Type the pattern in one sentence, in English or Chinese. Fixed rules turn it into settings, you check them, and the holes are set out." data-k="Holes · drill metres" data-v="79 · 1,080 m">Sentence</button><button type="button" aria-pressed="false" data-text="Drop in the limit and two surfaces, confirm the pattern, set the loading. One press writes the files, sheet, map and summary." data-k="Holes · explosive" data-v="177 · 83 t">One blast</button><button type="button" aria-pressed="false" data-text="Drop in the crest, end wall, topo and last blast's toes. The drill limit shows, then the drill prep and the holes." data-k="Drill limit" data-v="11,369 m²">Limit</button><button type="button" aria-pressed="false" data-text="Front-row charges measured to the surveyed face. Holes closer than the limit turn red, with the distance beside them." data-k="Front row under 8 m" data-v="5 of 17 holes">Face burden</button><button type="button" aria-pressed="false" data-text="The pattern on an A1 sheet: hole IDs, depths, contours, legend, title block and sign-off table." data-k="Holes · drill metres" data-v="236 · 5,478 m">Sheet</button><button type="button" aria-pressed="false" data-text="Zones from the edge of the blast, the fume corridor from the wind, and blast guards where the roads cross." data-k="Four zones" data-v="300 to 1,000 m">Map</button><button type="button" aria-pressed="false" data-text="Shot parameters, face burden, cross-section and estimated vibration, a page each. PDF, or PowerPoint you can still edit." data-k="Charge within 8 ms" data-v="1,051 kg">Summary</button></div>
           <h3>Drill &amp; blast</h3>
-          <p data-cap>Draw the drill limit and the pattern lays itself out. The A1 sheet carries hole IDs, depths, contours, legend and title block, ready to sign.</p>
+          <p data-cap>Type the pattern in one sentence, in English or Chinese. Fixed rules turn it into settings, you check them, and the holes are set out.</p>
           <div class="kpis one">
-            <div class="kpi"><small data-capk>Holes · metres drilled</small><span data-capv>236 · 5,478 m</span></div>
+            <div class="kpi"><small data-capk>Holes · drill metres</small><span data-capv>79 · 1,080 m</span></div>
           </div>
-          <p class="note">Real output on a made-up example site. Exports as PDF, PNG and drill files.</p>
+          <a class="zoom" href="assets/work/drill/sentence-full.jpg" target="_blank" rel="noopener" aria-label="Open full size, in a new tab">Open full size ↗</a>
+          <p class="note">Real output on made-up example sites. Vibration figures are estimates for the engineer to check.</p>
         </div>
       </div>
 
       <!-- 3D design -->
       <div class="app pane" role="tabpanel" id="p-design" aria-labelledby="t-design" hidden>
         <div class="stage">
-          <img src="assets/work/design/cutfill.jpg" alt="A flat pad designed across an old highwall, with the cut batters in red and the fill batters in blue." loading="lazy" />
-          <img src="assets/work/design/ramp.jpg" alt="An access ramp running from the upper bench down to the pit floor, with grade labels along it." loading="lazy" hidden />
-          <img src="assets/work/design/project.jpg" alt="A flat grid of blocks above the pit and the same grid projected down onto the ground." loading="lazy" hidden />
-          <img src="assets/work/design/surface.jpg" alt="The corner of a pit drawn as a triangulated surface with contour lines." loading="lazy" hidden />
-          <img src="assets/work/design/solid.jpg" alt="A closed solid of one block of the cut, lifted above the hole it came from." loading="lazy" hidden />
-          <img src="assets/work/design/bench.jpg" alt="A three-bench pit built up from a toe string." loading="lazy" hidden />
-          <img src="assets/work/design/section.jpg" alt="A cross-section through an old highwall and pit floor with a measured chain: distances, gradient as a percent, degrees and 1 in n for each leg, and the totals." loading="lazy" hidden />
+          <img src="assets/work/design/cutfill.jpg" data-full="assets/work/design/cutfill-full.jpg" alt="A flat pad with rounded corners across a benched highwall, half in cut and half in fill. The cut batters are red, the fill batters blue, and a yellow line shows where they meet the ground." loading="lazy" />
+          <img src="assets/work/design/ramp.jpg" data-full="assets/work/design/ramp-full.jpg" alt="A grey S-shaped ramp runs from the plain through a rock face down to the pit floor, with four grade labels of −10.0%. Its cut batters are red and its fill batters blue." loading="lazy" hidden />
+          <img src="assets/work/design/project.jpg" data-full="assets/work/design/project-full.jpg" alt="A flat white grid of sixteen blocks hangs above a benched highwall. The same grid lies in yellow on the ground below, joined to it by see-through walls." loading="lazy" hidden />
+          <img src="assets/work/design/surface.jpg" data-full="assets/work/design/surface-full.jpg" alt="A rounded pit corner coloured by height, from blue on the floor to pale brown on the plain, with triangle edges and white contour lines. Every fifth contour is heavier." loading="lazy" hidden />
+          <img src="assets/work/design/solid.jpg" data-full="assets/work/design/solid-full.jpg" alt="A lilac block with a bench in its face floats above the hole it was taken from, labelled 385,932 m³. Its shadow falls on the plain and dashed lines join it to the hole." loading="lazy" hidden />
+          <img src="assets/work/design/bench.jpg" data-full="assets/work/design/bench-full.jpg" alt="An oval pit with three benches in red, seen from above at a low angle, with shadows on the left. The floor and two berms are labelled RL 91.0, RL 101.0 and RL 111.0." loading="lazy" hidden />
+          <img src="assets/work/design/section.jpg" data-full="assets/work/design/section-full.jpg" alt="A cross-section of a highwall with a pink measured chain down the upper face, over the bench and down the lower face. Yellow text gives distance, gradient, degrees and ratio for each leg and the totals." loading="lazy" hidden />
         </div>
         <div class="side">
-          <div class="seg many" role="group" aria-label="Design tool"><button type="button" aria-pressed="true" data-text="A pad at a set level, battered to the ground: cut in red, fill in blue." data-k="Cut · fill" data-v="67,335 BCM · 28,031 m³">Cut &amp; fill</button><button type="button" aria-pressed="false" data-text="An access ramp from a centreline: 20 m wide at 10%, battered to the ground." data-k="Length · grade" data-v="246 m · 10.0%">Ramp</button><button type="button" aria-pressed="false" data-text="A flat block grid projected onto the ground, with a wall down to the surface." data-k="Blocks" data-v="16 · 40 × 60 m">Project</button><button type="button" aria-pressed="false" data-text="The ground as a surface: triangles, 1 m contours, every fifth one marked." data-k="Contours" data-v="5,267 strings">Surface</button><button type="button" aria-pressed="false" data-text="A closed solid between the ground and the floor of the cut, lifted out to show it." data-k="Volume" data-v="418,074 m³">Solid</button><button type="button" aria-pressed="false" data-text="Benches up from a toe string: 10 m high at 65°, with 8 m berms." data-k="Excavation" data-v="363,388 BCM">Bench</button><button type="button" aria-pressed="false" data-text="Click along any cross-section: distance and gradient for each leg, as a percent, in degrees and as 1 in n." data-k="Old highwall face" data-v="−75.4% · 37° · 1:1.33">Section</button></div>
+          <div class="seg many" role="group" aria-label="Design tool"><button type="button" aria-pressed="true" data-text="A level pad in the highwall: cut at 45° in red, filled at 37° in blue." data-k="Cut · fill" data-v="135,001 · 149,419 m³">Cut &amp; fill</button><button type="button" aria-pressed="false" data-text="A 20 m wide ramp at 10%, cut through the crest and filled down to the floor." data-k="Length · grade" data-v="242 m · 10.0%">Ramp</button><button type="button" aria-pressed="false" data-text="A flat grid of blocks, projected straight down onto the highwall, bench and floor." data-k="Blocks" data-v="16 · 40 × 60 m">Project</button><button type="button" aria-pressed="false" data-text="The ground as triangles, with 1 m contours and every fifth one heavier." data-k="Triangles · contours" data-v="4,218 · 63">Surface</button><button type="button" aria-pressed="false" data-text="One block of the next strip as a closed solid, lifted out to show it." data-k="Volume" data-v="385,932 m³">Solid</button><button type="button" aria-pressed="false" data-text="Benches built up from a toe string: 10 m high at 65°, with 8 m berms." data-k="Excavation" data-v="211,328 BCM">Bench</button><button type="button" aria-pressed="false" data-text="Click along a cross-section: distance and gradient of each leg, as a percent, in degrees and as a ratio." data-k="Upper face" data-v="60.24° · 1:0.57">Section</button></div>
           <h3>3D design</h3>
-          <p data-cap>A pad at a set level, battered to the ground: cut in red, fill in blue.</p>
+          <p data-cap>A level pad in the highwall: cut at 45° in red, filled at 37° in blue.</p>
           <div class="kpis one">
-            <div class="kpi"><small data-capk>Cut · fill</small><span data-capv>67,335 BCM · 28,031 m³</span></div>
+            <div class="kpi"><small data-capk>Cut · fill</small><span data-capv>135,001 · 149,419 m³</span></div>
           </div>
-          <p class="note">Real output from each tool on an example pit.</p>
+          <a class="zoom" href="assets/work/design/cutfill-full.jpg" target="_blank" rel="noopener" aria-label="Open full size, in a new tab">Open full size ↗</a>
+          <p class="note">Surfaces and figures from the software, on a made-up pit.</p>
         </div>
       </div>
 
       <!-- Pit water -->
       <div class="app pane" role="tabpanel" id="p-water" aria-labelledby="t-water" hidden>
         <div class="stage">
-          <video id="wVid" src="assets/work/water-model.mp4" poster="assets/work/water-model.jpg" muted loop playsinline preload="none" aria-label="Close view of a pit floor through a 72 hour storm: water collects along the toe of the wall and in the sump, and the two ponds grow until they join."></video>
-          <img id="wRes" src="assets/work/water-flow.jpg" alt="The same pit at the peak of the storm with the paths the water runs along, each with arrows pointing downhill into the ponds." loading="lazy" hidden />
+          <video id="wVid" src="assets/work/water-storm.mp4" poster="assets/work/water-storm.jpg" muted loop playsinline preload="none" aria-label="A pit floor below a banded highwall through a 24 hour storm: ponds start in the sump, along the toe of the wall and in a low spot, then grow and join into one."></video>
+          <img id="wRes" src="assets/work/water-paths.jpg" alt="The same pit at the end of the storm, with the paths the water runs along. Arrows point downhill, down the highwall and across the floor, to the edge of the pond." loading="lazy" hidden />
         </div>
         <div class="side">
           <div class="seg" role="group" aria-label="View"><button type="button" aria-pressed="true" data-v="m">Storm</button><button type="button" aria-pressed="false" data-v="r">Flow paths</button></div>
           <h3>Pit water</h3>
           <p>Rain on the design: where water runs and where it ponds, hour by hour through the storm.</p>
           <div class="kpis">
-            <div class="kpi"><small>Storm · 1 in 10 yr</small><span>159 mm · 72 h</span></div>
-            <div class="kpi"><small>Standing at peak</small><span>69,791 m³</span></div>
-            <div class="kpi"><small>Biggest pond</small><span>24,008 m³ · 4.6 m</span></div>
+            <div class="kpi"><small>Storm</small><span>100 mm · 24 h</span></div>
+            <div class="kpi"><small>Standing at peak</small><span>25,564 m³</span></div>
+            <div class="kpi"><small>Biggest pond</small><span>4,319 m³ · 3.9 m deep</span></div>
           </div>
-          <p class="note">Real output on an example pit. No pumps in this run.</p>
+          <p class="note">Made-up pit and storm, no pumps. The view shows the biggest pond; the peak is for the whole pit.</p>
         </div>
       </div>
     </div>
@@ -543,33 +599,37 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   <section id="new">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><span class="label">What's new</span><h2>Recently shipped</h2></div>
-        <p>Our software moves fast. Every improvement goes straight into client work.</p>
+        <div><span class="label">What's new</span><h2>New in our software</h2></div>
       </div>
       <div class="log">
-        <article class="rv"><time datetime="2026-12-23">23 Dec 2026</time><h3>Drill design sheet</h3><p>The pattern goes straight onto an A1 sheet: hole IDs and depths, contours, legend, title block and logo. Change any label on the preview; every PDF keeps it.</p></article>
-        <article class="rv"><time datetime="2026-12-22">22 Dec 2026</time><h3>Software audit</h3><p>Volumes, dozer, dragline, drill and file import reviewed for wrong figures and lost work. Faults were reproduced, fixed and given a test so they stay fixed.</p></article>
-        <article class="rv"><time datetime="2026-12-21">21 Dec 2026</time><h3>Prime between two scans</h3><p>Volume check takes prime as the difference of two prime models, one for each scan, never more than the total. Files, a map and a short answer in one window.</p></article>
-        <article class="rv"><time datetime="2026-12-17">17 Dec 2026</time><h3>Dragline strip planning</h3><p>The study starts from the blast and picks one scenario for the whole strip. Pad ramps up to 8 m; you choose who builds them and how the dragline leaves.</p></article>
-        <article class="rv"><time datetime="2026-12-14">14 Dec 2026</time><h3>Blast exclusion map</h3><p>An A3 map with the 300, 350, 600 and 1000 m zones, the fume corridor from the wind, and blast guards where the roads cross the line.</p></article>
-        <article class="rv"><time datetime="2026-12-14">14 Dec 2026</time><h3>Aerial photos, nothing lost</h3><p>ECW aerial photos read in the browser and laid on the ground. Close the page mid-design and pick up where you left off.</p></article>
+        <article class="rv"><time datetime="2026-12-28">28 Dec 2026</time><h3>As drilled, beside design</h3><p>Each hole as designed next to the hole as drilled: offset, depth and kilograms loaded.</p></article>
+        <article class="rv"><time datetime="2026-12-28">28 Dec 2026</time><h3>Drill limit from the lines</h3><p>Drop in the crest, topo and fired blasts. The drill limit is drawn, ready to adjust.</p><button type="button" class="go" data-go="drill:2">See it →</button></article>
+        <article class="rv"><time datetime="2026-12-27">27 Dec 2026</time><h3>One blast, one window</h3><p>One press writes the hole files, design sheet, map and summary.</p><button type="button" class="go" data-go="drill:1">See it →</button></article>
+        <article class="rv"><time datetime="2026-12-27">27 Dec 2026</time><h3>One strip, two surfaces</h3><p>Compare three dragline scenarios on hours, rehandle and cost, then see your choice dug in 3D.</p></article>
+        <article class="rv"><time datetime="2026-12-26">26 Dec 2026</time><h3>Drill pattern from one sentence</h3><p>Type burden, spacing and angle in plain English or Chinese, and check the settings it read.</p><button type="button" class="go" data-go="drill:0">See it →</button></article>
+        <article class="rv"><time datetime="2026-12-24">24 Dec 2026</time><h3>Wind forecast and blast notification</h3><p>Three wind forecasts side by side, and a one-page blast notification with your zones.</p></article>
       </div>
       <details class="earlier">
-        <summary>Earlier: 1 – 10 Dec 2026</summary>
-        <div class="log">
-          <article><time datetime="2026-12-10">10 Dec 2026</time><h3>Drill pattern design</h3><p>Holes set out on a grid from the drill limit or the last row's toes, with stab or pre-split holes at the final wall. Collars and toes export as CSV or DXF.</p></article>
-          <article><time datetime="2026-12-10">10 Dec 2026</time><h3>Dragline landings</h3><p>Before the dragline walks on, a level landing is built and every position checked flat within 0.5 m. If it isn't, a dozer dresses it first.</p></article>
-          <article><time datetime="2026-12-10">10 Dec 2026</time><h3>Prime, week by week</h3><p>Volume check builds a prime model from each week's scan: prime remaining above every dozer shell, and how much prime moved that week.</p></article>
-          <article><time datetime="2026-12-10">10 Dec 2026</time><h3>Ramps, overhand or underhand</h3><p>Every 10% ramp shows where the dragline digs overhand or underhand. Export the run as slides, one picture a page, to flick through like an animation.</p></article>
-          <article><time datetime="2026-12-09">9 Dec 2026</time><h3>Lowwall-side sequence</h3><p>Key through the strip first, then the blocks back. The pad goes in first, with an exit ramp tied into the ground and a catch bench under the spoil.</p></article>
-          <article><time datetime="2026-12-08">8 Dec 2026</time><h3>Dragline scenarios, costed</h3><p>Swing, walking and cable moves counted in the hours. Scenarios side by side on fit, rehandle, BCM an hour, days and cost per BCM.</p></article>
-          <article><time datetime="2026-12-02">2 Dec 2026</time><h3>Volume check</h3><p>Survey and design files in, a summary out: prime and remaining by block, with pictures and a PDF report.</p></article>
-          <article><time datetime="2026-12-02">2 Dec 2026</time><h3>Stage cut</h3><p>Design shells cut into 1 to 12 stages, named ready for scheduling. Filter by stage, strip, block, seam, material or bench.</p></article>
-          <article><time datetime="2026-12-02">2 Dec 2026</time><h3>Dragline section study</h3><p>Pass scenarios compared on cross-sections: swell per pass, rehandle and dig rates, with a PDF to sign off.</p></article>
-          <article><time datetime="2026-12-01">1 Dec 2026</time><h3>Measure on sections</h3><p>Click along any cross-section for distance and gradient, as a percent, in degrees and as 1 in n.</p></article>
-          <article><time datetime="2026-12-01">1 Dec 2026</time><h3>Dozer decision report</h3><p>Why this push grade, in a few sentences on one page, with true-scale sections behind it. Generate picks the lowest-cost design.</p></article>
-          <article><time datetime="2026-12-01">1 Dec 2026</time><h3>Pads and ramps for the dragline</h3><p>Draw a pad at a level or a ramp from its toe on the model ground; the dig and dump keep to it.</p></article>
-        </div>
+        <summary>Earlier in December</summary>
+        <ul class="past">
+          <li><time datetime="2026-12-23">23 Dec</time>Drill design sheet</li>
+          <li><time datetime="2026-12-21">21 Dec</time>Prime between two scans</li>
+          <li><time datetime="2026-12-17">17 Dec</time>Dragline strip planning</li>
+          <li><time datetime="2026-12-14">14 Dec</time>Blast exclusion map</li>
+          <li><time datetime="2026-12-14">14 Dec</time>Aerial photos, nothing lost</li>
+          <li><time datetime="2026-12-10">10 Dec</time>Drill pattern design</li>
+          <li><time datetime="2026-12-10">10 Dec</time>Dragline landings</li>
+          <li><time datetime="2026-12-10">10 Dec</time>Prime, week by week</li>
+          <li><time datetime="2026-12-10">10 Dec</time>Ramps, overhand or underhand</li>
+          <li><time datetime="2026-12-09">9 Dec</time>Lowwall-side sequence</li>
+          <li><time datetime="2026-12-08">8 Dec</time>Dragline scenarios, costed</li>
+          <li><time datetime="2026-12-02">2 Dec</time>Volume check</li>
+          <li><time datetime="2026-12-02">2 Dec</time>Stage cut</li>
+          <li><time datetime="2026-12-02">2 Dec</time>Dragline section study</li>
+          <li><time datetime="2026-12-01">1 Dec</time>Measure on sections</li>
+          <li><time datetime="2026-12-01">1 Dec</time>Dozer decision report</li>
+          <li><time datetime="2026-12-01">1 Dec</time>Pads and ramps for the dragline</li>
+        </ul>
       </details>
     </div>
   </section>
@@ -608,9 +668,10 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
           <label>Name<input name="name" autocomplete="name" required /></label>
           <label>Email<input name="email" type="email" autocomplete="email" required /></label>
         </div>
+        <label>Phone and best time to call (optional)<input name="phone" autocomplete="tel" /></label>
         <label>Message<textarea name="message" required></textarea></label>
-        <button class="btn" type="submit">Send</button>
-        <p class="small" id="form-note">Opens your email app, addressed to account@dumc.com.au.</p>
+        <button class="btn" type="submit">Open in my email</button>
+        <p class="small" id="form-note">Opens your email app with everything filled in, addressed to account@dumc.com.au. Press send there.</p>
       </form>
     </div>
   </section>
@@ -618,7 +679,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
 
 <footer>
   <div class="wrap about">
-    <p><strong>DUMC</strong> is an AI-first mining engineering consultancy in Queensland, Australia. We design open-cut mines — dragline, drill and blast, truck and shovel, and mid-term plans — and support them on site, with our own 3D mine design software. Engineers lead; AI does the heavy lifting.</p>
+    <p><strong>DUMC</strong> is an AI-first mining engineering consultancy in Queensland, Australia. We design open-cut mines — dragline, drill and blast, truck and shovel, and mid-term plans — and support them on site, with our own 3D mine design software.</p>
   </div>
   <div class="wrap">
     <span>© <span id="yr">2026</span> DUMC Pty Ltd · ACN 695 871 482 · ABN 50 695 871 482 · Queensland</span>
@@ -645,12 +706,16 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   /* header: solid after the hero, active nav link */
   var hdr = $('top'), links = [].slice.call(document.querySelectorAll('nav a'));
   var onScroll = function () {
-    hdr.classList.toggle('solid', scrollY > 40);
+    hdr.classList.toggle('solid', scrollY > 40 || hdr.classList.contains('open'));
     var cur = null;
     links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < 140) cur = a; });
+    if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) cur = links[links.length - 1];
     links.forEach(function (a) { a.classList.toggle('on', a === cur); });
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var menu = hdr.querySelector('.menu'), openMenu = function (v) { hdr.classList.toggle('open', v); menu.setAttribute('aria-expanded', v); onScroll(); };
+  menu.addEventListener('click', function () { openMenu(!hdr.classList.contains('open')); }); links.forEach(function (a) { a.addEventListener('click', function () { openMenu(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdr.classList.contains('open')) { openMenu(false); menu.focus(); } });
 
   /* reveal on scroll */
   if ('IntersectionObserver' in window && !reduce) {
@@ -658,15 +723,145 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
   } else document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
 
-  /* hero video */
-  var hv = document.querySelector('.hero video');
-  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); } else onScreen(hv, function (on) { on ? hv.play().catch(function () {}) : hv.pause(); });
+  /* hero: sections cut live through the dig. The film is a render; the ground under it, the machine and the camera are in dig.json,
+     so the lines on the ground and the section are worked out here for every frame, wherever the section is put */
+  (function () {
+    var box = $('dig'), vid = box.querySelector('video'), lay = $('digLines'), view = $('sectView'), rng = $('sectY'), btn = $('sectPlay'), card = $('sect');
+    var small = matchMedia('(max-width:900px)'), D = null, L, acc = [], nx, ny, held = reduce, W = 0, H = 0, VW = 0, VH = 0, crop = [0, 0, 1, 1];
+    var ys = 236.25, yt = ys, user = 0, hold = 3500, last = 0, busy = false, G, G2, mixed, stat = null;
+    var cl = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, sm = function (t) { return t * t * (3 - 2 * t); };
+    var KEY = '#e8662b', BLK = '#f2b430', SPO = '#5b9fdc', CUT = '#7fe3ff';
+
+    /* film: runs while it is on screen, unless paused by hand */
+    var play = function () { vid.play().catch(function () {}); };
+    var face = function () { btn.textContent = vid.paused ? '\u25B6' : '\u275A\u275A'; btn.setAttribute('aria-label', vid.paused ? 'Play' : 'Pause'); };
+    vid.removeAttribute('autoplay'); if (reduce) vid.pause();
+    vid.addEventListener('play', face); vid.addEventListener('pause', face); face();
+    var seen = false; onScreen(box, function (on) { seen = on; if (!on) vid.pause(); else if (!held) play(); });
+    btn.addEventListener('click', function () { held = !vid.paused; held ? vid.pause() : play(); });
+
+    /* ground heights, 1 m along the section and 2 m along the strip */
+    var dec = function (s) { var o = new Float32Array(nx * ny), i = 0, v = 0; s.split(',').forEach(function (t) { var n = 1, d = 0; if (t[0] === 'z') n = +t.slice(1); else d = +t; while (n--) { if (i % nx === 0) v = 0; v += d; o[i++] = v / 10; } }); return o; };
+    var cells = function (a, ox, oy) { var i = [], v = [], r = []; a.forEach(function (d, n) { if (d) { i.push(n); v.push(d); r.push(Math.hypot(D.x0 + n % nx - ox, D.y0 + Math.floor(n / nx) * D.dy - oy)); } }); return { i: i, v: v, r: r }; };
+    var at = function (g, x, y) { var i = Math.round(x - D.x0), j = Math.round((y - D.y0) / D.dy); return i < 0 || j < 0 || i >= nx || j >= ny ? -999 : g[j * nx + i]; };
+    var prof = function (g, y) { var v = (y - D.y0) / D.dy, j = Math.max(0, Math.min(ny - 2, Math.floor(v))), f = v - j, o = new Float32Array(nx), i; for (i = 0; i < nx; i++) o[i] = g[j * nx + i] * (1 - f) + g[(j + 1) * nx + i] * f; return o; };
+    var pose = function (s) {
+      var t = Math.max(0, Math.min(s, D.dur - .01)) * D.hz, i = Math.min(Math.floor(t), D.a.length - 2), f = t - i, c = D.cuts[0];
+      if (i / D.hz < c && (i + 1) / D.hz >= c) f = s < c ? 0 : 1;
+      var m = function (a) { return a[i] + (a[i + 1] - a[i]) * f; };
+      return { pad: D.pads[s < c ? 0 : 1], ang: m(D.ang), a: m(D.a), z: m(D.bz), t: m(D.tilt) * Math.PI / 180 };
+    };
+    /* the ground at second s of the dig: as it was before this load, less what the bucket has taken so far, plus what has fallen */
+    var ground = function (s, out) {
+      var k = Math.max(0, Math.min(L.length - 1, Math.floor(s / D.T))), l = L[k], u = s - k * D.T, c = D.cy, e = c.drag + c.lift + c.swing, i, f = 0, rb = u < c.drag ? pose(s).a : -99, q = (u - e) / c.dump;
+      out.set(acc[k]);
+      for (i = 0; i < l.c.i.length; i++) out[l.c.i[i]] += l.c.v[i] * cl((l.c.r[i] - rb + 1.2) / 2.4);
+      if (q > 0) f = q < 1 ? .85 * sm(cl((q - .18) / .82)) : .85 + .15 * sm(cl((u - e - c.dump) / c.back * 2.2));
+      if (f) for (i = 0; i < l.f.i.length; i++) out[l.f.i[i]] += l.f.v[i] * cl(f * 1.35 - .35 * cl(l.f.r[i] / 34));
+      return out;
+    };
+
+    /* camera */
+    var pj = function (x, y, z) { var c = D.cam, w = c[2][0] * x + c[2][1] * y + c[2][2] * z + c[2][3]; return [((c[0][0] * x + c[0][1] * y + c[0][2] * z + c[0][3]) / w - crop[0]) / crop[2] * W, ((c[1][0] * x + c[1][1] * y + c[1][2] * z + c[1][3]) / w - crop[1]) / crop[3] * H]; };
+    var clear = function (g, x, y, z) { var e = D.eye, dx = e[0] - x, dy = e[1] - y, dz = e[2] - z, n = Math.hypot(dx, dy), s; for (s = 3; s < 110; s += 2) { var zz = z + .7 + dz / n * s; if (zz > 116 || y + dy / n * s < D.y0) return true; if (at(g, x + dx / n * s, y + dy / n * s) > zz) return false; } return true; };
+    var trace = function (g, y) { var z = prof(g, y), p = new Path2D(), on = false, i, q; for (i = 28; i < nx; i++) { if (clear(g, D.x0 + i, y, z[i])) { q = pj(D.x0 + i, y, z[i] + .3); on ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); on = true; } else on = false; } return p; };
+    var hull = function (P) { P.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); var h = [], half = function (Q) { var s = h.length; Q.forEach(function (p) { while (h.length > s + 1) { var a = h[h.length - 2], b = h[h.length - 1]; if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break; h.pop(); } h.push(p); }); h.pop(); }; half(P); half(P.slice().reverse()); return h; };
+    var world = function (q, P) { var o = [], h = q.g ? P.ang : -Math.PI / 2, c = Math.cos(h), s = Math.sin(h), ct = Math.cos(P.t), st = Math.sin(P.t), i, x, y, z, w; for (i = 0; i < q.v.length; i += 3) { x = q.v[i]; y = q.v[i + 1]; z = q.v[i + 2]; if (q.g === 2) { w = z - 1.8; z = P.z + 1.8 + x * st + w * ct; x = P.a + x * ct - w * st; } o.push([P.pad[0] + x * c - y * s, P.pad[1] + x * s + y * c, P.pad[2] + z]); } return o; };
+    var add = function (p, h) { h.forEach(function (q, i) { i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1]); }); p.closePath(); };
+
+    /* where the film is: digging at second s, or a scan that has reached p on its way from one state to the next */
+    var film = function (t) { var f = D.film, i = 0; while (i < f.length - 1 && t >= f[i].b) i++; f = f[i]; return f.k === 'dig' ? { s: Math.min(f.s + t - f.a, f.s + f.b - f.a - .001) } : { s: f.s, e: f.e, p: D.scan[0] + (D.scan[1] - D.scan[0]) * cl((t - f.a) / (f.b - f.a)) }; };
+    /* left alone, the section stays with the work: the block being dug, then the one the spoil goes to */
+    var follow = function (s) { var u = s % D.T, c = D.cy, a = c.drag + c.lift + c.swing * .45, b = D.T - c.back * .8; return D.blocks[1][1] + (D.blocks[2][1] - D.blocks[1][1]) * (u < b ? sm(cl((u - a) / 1)) : 1 - sm(cl((u - b) / 1))); };
+
+    var paint = function (f) {
+      var g = lay.getContext('2d'), P = pose(f.p && f.p > D.pads[1][1] ? f.e : f.s), m = new Path2D(), r = lay.width / W;
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = g.lineCap = 'round';
+      if (!stat || stat.live !== mixed.live || f.p) stat = { live: mixed.live, p: D.blocks.map(function (b) { return trace(mixed, b[1]); }) };
+      stat.p.forEach(function (p) { g.strokeStyle = 'rgba(8,11,15,.45)'; g.lineWidth = 3; g.stroke(p); g.strokeStyle = 'rgba(255,255,255,.72)'; g.lineWidth = 1.2; g.stroke(p); });
+      if (!f.p || user) { m = trace(mixed, ys); g.save(); g.shadowColor = CUT; g.shadowBlur = 10 * r; g.strokeStyle = CUT; g.lineWidth = 2.4; g.stroke(m); g.restore(); g.strokeStyle = '#eafaff'; g.lineWidth = 1; g.stroke(m); }
+      // section marks on the high side
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '600 11px "JetBrains Mono",monospace';
+      D.blocks.forEach(function (b) { var q = pj(-19, b[1], at(mixed, -19, b[1]) + .4), on = Math.abs(b[1] - ys) < 9; g.beginPath(); g.arc(q[0], q[1], 9.5, 0, 7); g.fillStyle = on ? CUT : 'rgba(11,14,18,.82)'; g.fill(); g.strokeStyle = on ? CUT : 'rgba(255,255,255,.75)'; g.lineWidth = 1.2; g.stroke(); g.fillStyle = on ? '#062029' : '#fff'; g.fillText(b[0], q[0], q[1] + .5); });
+      // the machine stands in front of them
+      m = new Path2D(); D.parts.forEach(function (q) { add(m, hull(world(q, P).map(function (v) { return pj(v[0], v[1], v[2]); }))); });
+      g.globalCompositeOperation = 'destination-out'; g.fill(m); g.globalCompositeOperation = 'source-over';
+    };
+
+    var cut = function (f) {
+      var g = view.getContext('2d'), k = VW / 224, r = view.width / VW, X = function (x) { return (x + 46) * k; }, Z = function (z) { return VH - (z - 61.5) * k; };
+      var now = prof(mixed, ys), was = prof(acc[0], ys), key = prof(acc[2], ys), end = prof(acc[L.length], ys), i, P = pose(f.p && f.p > D.pads[1][1] ? f.e : f.s), rock = function (x) { return x < .5 ? 400 : x < 11.5 ? 100 - x * 2.747 : x < D.edge ? 70 : 66; };
+      var area = function (hi, lo, col) { var p = new Path2D(), on = false, a = [], j, any = false; for (i = 0; i <= nx; i++) { var h = i < nx ? hi(i) : 0, l = i < nx ? lo(i) : 0; if (i < nx && h - l > .12) { a.push([X(D.x0 + i), Z(h), Z(l)]); any = true; } else if (a.length) { p.moveTo(a[0][0], a[0][2]); a.forEach(function (q) { p.lineTo(q[0], q[1]); }); for (j = a.length - 1; j >= 0; j--) p.lineTo(a[j][0], a[j][2]); p.closePath(); a = []; } } if (any) { g.fillStyle = col; g.fill(p); } };
+      var curve = function (a) { var p = new Path2D(); for (i = 0; i < nx; i++) i ? p.lineTo(X(D.x0 + i), Z(a[i])) : p.moveTo(X(D.x0), Z(a[0])); return p; };
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, VW, VH); g.lineJoin = 'round';
+      // rock in place, with the seam; broken rock and old spoil; what is still to dig; what has been placed
+      area(function (i) { return Math.min(now[i], rock(D.x0 + i)); }, function () { return 60; }, '#2a333d');
+      area(function (i) { return Math.min(now[i], was[i]); }, function (i) { return Math.min(rock(D.x0 + i), now[i]); }, '#6d6353');
+      area(function (i) { return now[i] > key[i] + .1 ? now[i] : 0; }, function (i) { return now[i] > key[i] + .1 ? Math.max(key[i], 0) : 0; }, KEY);
+      area(function (i) { return Math.min(now[i], key[i]); }, function (i) { return end[i]; }, BLK);
+      area(function (i) { return now[i]; }, function (i) { return was[i]; }, SPO);
+      g.fillStyle = '#000'; g.beginPath(); g.moveTo(X(-46), Z(70)); g.lineTo(X(D.edge), Z(70)); g.lineTo(X(D.edge + 1.5), Z(66)); g.lineTo(X(-46), Z(66)); g.fill(); g.strokeStyle = '#7d8995'; g.lineWidth = .8; g.stroke();
+      // the ground before, the ground now
+      g.setLineDash([4, 4]); g.strokeStyle = 'rgba(232,236,239,.5)'; g.lineWidth = 1; g.stroke(curve(was)); g.setLineDash([]);
+      g.strokeStyle = '#f4f8fb'; g.lineWidth = 1.8; g.stroke(curve(now));
+      // the machine, when the section passes through it
+      var hit = Math.abs(P.pad[1] - ys) < 13, bk = world({ g: 2, v: [0, 0, 1.5] }, P)[0], nb = Math.abs(bk[1] - ys) < 16;
+      g.fillStyle = '#d5dbe1'; g.strokeStyle = '#11161c'; g.lineWidth = .8; D.parts.forEach(function (q) { if (q.g === 2 ? nb : hit) { var p = new Path2D(); add(p, hull(world(q, P).map(function (v) { return [X(v[0]), Z(v[2])]; }))); g.fill(p); g.stroke(p); } });
+      if (nb) { g.strokeStyle = '#c4ccd4'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(bk[0]), Z(bk[2] + 6)); g.lineTo(X(P.pad[0] + 90 * Math.cos(P.ang)), Z(P.pad[2] + 66)); g.stroke(); }
+      // words
+      g.font = '500 ' + (VW < 400 ? 9 : 10.5) + 'px "JetBrains Mono",monospace'; g.fillStyle = '#c4ccd4'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('coal', X(-44), Z(VW < 400 ? 73.9 : 67.9)); if (hit) { g.textAlign = 'right'; g.fillText('dragline', X(P.pad[0] - 28), Z(P.pad[2] + 15.5)); g.textAlign = 'left'; }
+      i = D.edge - D.x0; if (now[i + 9] - now[i + 1] > 5 && now[i + 9] - now[i + 1] < 7.2 && now[i + 1] < 72.5) { g.strokeStyle = CUT; g.lineWidth = 1.2; g.beginPath(); g.moveTo(X(D.edge), Z(70)); g.lineTo(X(D.edge + 17), Z(70)); g.stroke(); g.beginPath(); g.arc(X(D.edge), Z(70), 12 * k, -37 * Math.PI / 180, 0); g.stroke(); g.fillStyle = '#eafaff'; g.fillText('37\u00B0', X(D.edge + 18.5), Z(70.4)); }
+    };
+
+    var say = function (f) {
+      var k = Math.min(L.length - 1, Math.floor(f.s / D.T)), u = (f.s - k * D.T) / D.cy.drag, b = 0, h = 0, i, n = D.blocks[D.blocks.length - 1][0];
+      for (i = 0; i < k; i++) { b += L[i].bank; h += L[i].h; } b += L[k].bank * cl(u); h += L[k].h * cl(u);
+      D.blocks.forEach(function (q) { if (Math.abs(q[1] - ys) <= 22.5) n = q[0]; });
+      if ($('sectN').textContent != n) { $('sectN').textContent = n; rng.setAttribute('aria-valuetext', 'Section ' + n); } $('sectP').textContent = L[k].p ? 'Block' : 'Key'; $('sectP').style.color = L[k].p ? BLK : KEY; $('sectV').textContent = Math.round(b / 10) * 10 >= 1000 ? (Math.round(b / 10) * 10).toLocaleString('en-AU') + ' BCM' : Math.round(b / 10) * 10 + ' BCM'; $('sectH').textContent = h.toFixed(1) + ' h';
+    };
+
+    var draw = function (t) {
+      if (!D || !W) return; var f = film(t), n = performance.now(), dt = Math.min(.1, (n - last) / 1000), i, e; last = n;
+      if (f.p) { if (!G.scan || G.scan !== f.e + 1) { ground(f.s, G); ground(f.e, G2); G.scan = f.e + 1; } for (i = 0; i < mixed.length; i++) mixed[i] = D.y0 + Math.floor(i / nx) * D.dy < f.p ? G2[i] : G[i]; mixed.live = -1; }
+      else { G.scan = 0; var u = f.s % D.T, k = Math.floor(f.s / D.T); e = u < D.cy.drag || u > D.cy.drag + D.cy.lift + D.cy.swing && u < D.T - D.cy.back * .5; if (e || mixed.live !== k) { ground(f.s, mixed); mixed.live = e ? 'x' + f.s : k; } }
+      if (rng.matches(':active')) user = n; else if (user && n - user > hold && !vid.paused) user = 0;
+      if (!user) { yt = f.p ? Math.max(182, Math.min(400, f.p - .5)) : follow(f.s); if (f.p) ys = yt; }
+      ys += (yt - ys) * (1 - Math.exp(-dt / .09)); if (Math.abs(yt - ys) < .05) ys = yt;
+      if (!user) rng.value = Math.round(ys);
+      paint(f); cut(f); say(f);
+    };
+    var next = function () { if (busy) return; busy = true; if (vid.requestVideoFrameCallback && !vid.paused) vid.requestVideoFrameCallback(function (n, m) { busy = false; draw(m.mediaTime); if (!vid.paused) next(); }); else requestAnimationFrame(function () { busy = false; draw(vid.currentTime); if (!vid.paused || ys !== yt) next(); }); };
+    var size = function () {
+      var r = Math.min(2, devicePixelRatio || 1), b = box.getBoundingClientRect(), c = view.getBoundingClientRect(); crop = small.matches ? [.4375, .1, .5625, 1100 / 1440] : [0, 0, 1, 1];
+      W = b.width; H = b.height; lay.width = W * r; lay.height = H * r; VW = c.width; VH = c.height; view.width = VW * r; view.height = VH * r; stat = null; if (D) draw(vid.currentTime);
+    };
+
+    fetch('assets/hero/dig.json').then(function (r) { return r.json(); }).then(function (d) {
+      D = d; nx = d.nx; ny = d.ny; D.scan = [176, 408]; acc = [dec(d.base)]; L = d.loads;
+      L.forEach(function (l, k) { var c = dec(l.c), f = dec(l.f), p = d.pads[l.p]; l.c = cells(c, p[0], p[1]); l.f = cells(f, l.dump[0], l.dump[1]); acc.push(acc[k].map(function (v, i) { return v + c[i] + f[i]; })); });
+      G = new Float32Array(nx * ny); G2 = new Float32Array(nx * ny); mixed = new Float32Array(nx * ny); size(); card.classList.remove('wait'); next();
+    }).catch(function () { card.hidden = true; });
+    vid.lastElementChild.addEventListener('error', function () { btn.hidden = true; }); vid.addEventListener('play', next); vid.addEventListener('seeked', function () { if (D) draw(vid.currentTime); });
+    if (small.addEventListener) small.addEventListener('change', function () { vid.load(); if (seen && !held) play(); });
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(size); ro.observe(box); ro.observe(view); } else addEventListener('resize', size);
+
+    /* point at the ground to cut there; after a few seconds the section goes back to the work */
+    var gl = 0, soon = function () { if (!gl) gl = requestAnimationFrame(function () { gl = 0; draw(vid.currentTime); if (ys !== yt) soon(); }); };
+    var put = function (y, ms) { user = performance.now(); hold = ms || 3500; yt = Math.max(182, Math.min(400, y)); rng.value = Math.round(yt); if (vid.paused || vid.readyState < 3) soon(); else next(); };
+    vid.addEventListener('pause', soon);
+    var point = function (e) {
+      if (!D) return; var b = lay.getBoundingClientRect(), u = (e.clientX - b.left) / b.width * crop[2] + crop[0], v = (e.clientY - b.top) / b.height * crop[3] + crop[1], c = D.cam, a = [0, 1, 2].map(function (i) { return c[0][i] - u * c[2][i]; }), q = [0, 1, 2].map(function (i) { return c[1][i] - v * c[2][i]; });
+      var d = [a[1] * q[2] - a[2] * q[1], a[2] * q[0] - a[0] * q[2], a[0] * q[1] - a[1] * q[0]], s = d[1] < 0 ? -1 : 1, n = Math.hypot(d[0], d[1], d[2]) * s, t; d = d.map(function (w) { return w / n; });
+      for (t = 280; t < 900; t += 1.5) { var x = D.eye[0] + d[0] * t, y = D.eye[1] + d[1] * t, z = D.eye[2] + d[2] * t; if (z < 62 || y > 404) return; if (at(mixed, x, y) >= z) return put(y); }
+    };
+    lay.addEventListener('pointermove', point); lay.addEventListener('pointerdown', point); rng.addEventListener('input', function () { put(+rng.value, 39000); });
+  })();
 
   /* consulting tiles: tap to open; hero chips open a tile */
   var tiles = [].slice.call(document.querySelectorAll('.tile'));
   var openTile = function (t, force) { tiles.forEach(function (x) { var o = x === t && (force || !x.classList.contains('open')); x.classList.toggle('open', o); x.setAttribute('aria-expanded', o); }); };
   tiles.forEach(function (t) { t.addEventListener('click', function () { openTile(t); }); });
-  document.querySelectorAll('.chips a').forEach(function (a) { a.addEventListener('click', function () { var t = tiles[+a.dataset.tile]; if (t) setTimeout(function () { openTile(t, true); }, 450); }); });
+  document.querySelectorAll('.chips a').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var t = tiles[+a.dataset.tile]; if (t) openTile(t, true); (t || document.querySelector('.modes')).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }); });
 
   /* tabs */
   var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
@@ -687,7 +882,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   });
 
   /* live level: real frames from our software, one per RL */
-  var LV = [{"rl":292,"above":"38,065,203","below":"32,541","line":"578.6 m"},{"rl":295.6,"above":"33,554,761","below":"97,144","line":"1,311.0 m"},{"rl":299.2,"above":"29,118,019","below":"235,447","line":"2,929.8 m"},{"rl":302.8,"above":"24,894,855","below":"587,328","line":"3,540.1 m"},{"rl":306.4,"above":"20,882,734","below":"1,150,251","line":"4,107.4 m"},{"rl":310,"above":"17,042,183","below":"1,884,745","line":"4,433.1 m"},{"rl":313.6,"above":"13,374,243","below":"2,791,849","line":"5,158.3 m"},{"rl":317.2,"above":"9,922,121","below":"3,914,772","line":"5,970.1 m"},{"rl":320.8,"above":"6,715,143","below":"5,282,838","line":"7,461.1 m"},{"rl":324.4,"above":"3,861,653","below":"7,004,393","line":"8,799.0 m"},{"rl":328,"above":"1,908,585","below":"9,626,370","line":"11,634.1 m"},{"rl":331.6,"above":"888,915","below":"13,181,744","line":"8,260.4 m"},{"rl":335.2,"above":"417,609","below":"17,285,483","line":"3,089.0 m"},{"rl":338.8,"above":"108,933","below":"21,551,852","line":"2,580.2 m"},{"rl":342.4,"above":"2,590","below":"26,020,553","line":"784.4 m"}];
+  var LV = [{"rl":66,"above":"50,523,449","below":"8,714","line":"523.8 m"},{"rl":70,"above":"46,191,714","below":"216,967","line":"1,830.8 m"},{"rl":74,"above":"42,028,966","below":"594,207","line":"1,915.1 m"},{"rl":78,"above":"37,896,446","below":"1,001,674","line":"1,996.5 m"},{"rl":82,"above":"33,794,235","below":"1,439,451","line":"2,082.0 m"},{"rl":86,"above":"29,731,283","below":"1,916,487","line":"2,298.5 m"},{"rl":90,"above":"25,708,751","below":"2,433,942","line":"3,255.3 m"},{"rl":94,"above":"21,751,936","below":"3,017,115","line":"4,364.0 m"},{"rl":98,"above":"17,907,154","below":"3,712,320","line":"6,493.0 m"},{"rl":102,"above":"14,223,488","below":"4,568,643","line":"8,489.7 m"},{"rl":106,"above":"10,720,338","below":"5,605,480","line":"8,234.9 m"},{"rl":110,"above":"7,387,124","below":"6,812,254","line":"7,513.0 m"},{"rl":114,"above":"4,226,266","below":"8,191,383","line":"7,293.8 m"},{"rl":118,"above":"1,505,718","below":"10,010,824","line":"8,540.0 m"},{"rl":122,"above":"186,972","below":"13,232,065","line":"5,544.4 m"}];
   (function () {
     var stage = $('lvStage'), img = $('lvImg'), track = $('lvTrack'), knob = $('lvKnob'), fill = $('lvFill'), hint = $('lvHint');
     var N = LV.length, idx = 7, user = false, srcs = LV.map(function (_, i) { return 'assets/work/level/' + (i < 10 ? '0' : '') + i + '.jpg'; });
@@ -702,6 +897,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     // drag the bar, or drag anywhere on the picture (up = level up)
     var drag = null;
     stage.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' && !track.contains(e.target)) return;
       takeOver(); stage.setPointerCapture(e.pointerId); stage.classList.add('drag');
       if (e.target === track || track.contains(e.target)) { drag = { bar: true }; fromY(e.clientY); }
       else drag = { y: e.clientY, i: idx };
@@ -729,7 +925,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     var img = $('sunImg'), r = $('sunRange'), stage = $('sunStage'), seg = $('sunSeg'), std = false, user = false, dir = -1, timer = null, visible = false;
     var src = function (h) { return 'assets/work/sun/sun-' + (h < 10 ? '0' : '') + h + '.jpg'; };
     var preloaded = false, preload = function () { if (preloaded) return; preloaded = true; for (var h = 7; h <= 17; h++) { new Image().src = src(h); } new Image().src = 'assets/work/sun/standard.jpg'; };
-    var show = function () { var h = +r.value, t = (h < 10 ? '0' : '') + h + ':00'; $('sunTime').textContent = t; $('sunHud').textContent = std ? 'standard' : t; img.src = std ? 'assets/work/sun/standard.jpg' : src(h); r.setAttribute('aria-valuetext', t); };
+    var show = function () { var h = +r.value, t = (h < 10 ? '0' : '') + h + ':00'; $('sunTime').textContent = t; $('sunHud').textContent = t; $('sunHud').parentNode.hidden = std; img.src = std ? 'assets/work/sun/standard.jpg' : src(h); r.setAttribute('aria-valuetext', t); };
     r.addEventListener('input', function () { user = true; preload(); if (std) setStd(false); show(); });
     var setStd = function (v) { std = v; seg.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', (i === 1) === std); }); $('sunCtl').style.opacity = std ? .45 : 1; };
     seg.querySelectorAll('button').forEach(function (b, i) { b.addEventListener('click', function () { user = true; preload(); setStd(i === 1); show(); }); });
@@ -753,7 +949,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       v.addEventListener('play', setBtn); v.addEventListener('pause', setBtn);
     });
     if (range) {
-      range.addEventListener('input', function () { dragging = true; cur.dataset.user = 1; cur.pause(); if (cur.duration) cur.currentTime = range.value / 1000 * cur.duration; });
+      range.addEventListener('input', function () { dragging = true; cur.dataset.user = 1; cur.pause(); if (cur.duration) cur.currentTime = range.value / 1000 * cur.duration; else cur.preload = 'auto'; });
       range.addEventListener('change', function () { dragging = false; });
       btn.addEventListener('click', function () { if (cur.paused) { delete cur.dataset.user; cur.play().catch(function () {}); } else { cur.dataset.user = 1; cur.pause(); } });
     }
@@ -761,14 +957,27 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       b.addEventListener('click', function () {
         seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         media.forEach(function (m, j) { m.hidden = j !== i; if (isV(m) && j !== i) m.pause(); });
-        cur = media[i]; if (scrub) scrub.hidden = !isV(cur);
-        if (isV(cur)) { if (range) range.value = cur.duration ? Math.round(cur.currentTime / cur.duration * 1000) : 0; if (!reduce && !cur.dataset.user) cur.play().catch(function () {}); }
+        cur = media[i]; if (scrub) { scrub.hidden = !isV(cur); scrub.parentNode.classList.toggle('bar', isV(cur)); }
+        if (isV(cur)) { if (range) range.value = cur.duration ? Math.round(cur.currentTime / cur.duration * 1000) : 0; if (reduce) cur.preload = 'auto'; else if (!cur.dataset.user) cur.play().catch(function () {}); }
         setBtn();
-        var zoom = pane.querySelector('.stage .zoom'); if (zoom && cur.dataset.full) zoom.href = cur.dataset.full;
+        var zoom = pane.querySelector('.zoom'); if (zoom) { zoom.hidden = !cur.dataset.full; if (cur.dataset.full) zoom.href = cur.dataset.full; }
         var cap = pane.querySelector('[data-cap]'); if (cap && b.dataset.text) { cap.textContent = b.dataset.text; pane.querySelector('[data-capk]').textContent = b.dataset.k; pane.querySelector('[data-capv]').textContent = b.dataset.v; }
       });
     });
     setBtn();
+  });
+
+  /* a click on a picture opens it full size, like the link beside it */
+  document.querySelectorAll('.stage > img[data-full]').forEach(function (m) { m.addEventListener('click', function () { window.open(m.dataset.full, '_blank', 'noopener'); }); });
+
+  /* what's new: a card opens the view it is about */
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.setAttribute('aria-label', 'See it: ' + b.parentNode.querySelector('h3').textContent);
+    b.addEventListener('click', function () {
+      var to = b.dataset.go.split(':'), pane = $('p-' + to[0]);
+      $('t-' + to[0]).click(); pane.querySelectorAll('.seg:not(.own) button')[+to[1]].click();
+      $('software').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); $('t-' + to[0]).focus({ preventScroll: true });
+    });
   });
 
   /* process line fills when seen */
@@ -780,7 +989,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     e.preventDefault();
     if (!form.reportValidity()) return;
     var d = new FormData(form);
-    var body = ['Name: ' + d.get('name'), 'Email: ' + d.get('email'), 'Topic: ' + d.get('topic'), '', d.get('message')].join('\n');
+    var body = ['Name: ' + d.get('name'), 'Email: ' + d.get('email')].concat(d.get('phone') ? ['Phone: ' + d.get('phone')] : [], ['Topic: ' + d.get('topic'), '', d.get('message')]).join('\n');
     location.href = 'mailto:account@dumc.com.au?subject=' + encodeURIComponent('Enquiry: ' + d.get('topic')) + '&body=' + encodeURIComponent(body);
     $('form-note').textContent = 'Your email app should now be open. If not, email account@dumc.com.au directly.';
   });
