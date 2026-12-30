@@ -5,7 +5,7 @@
 **DUMC Pty Ltd** (ACN 695 871 482, ABN 50 695 871 482) ("**DUMC**", "**we**", "**us**")
 Website: https://dumc.com.au
 
-Last updated: 9 November 2026
+Last updated: 30 December 2026
 
 ## 1. Our approach
 
@@ -29,6 +29,7 @@ You may contact us without giving your name (anonymously or under a pseudonym), 
 
 - **Hosting.** Our website is a static site hosted on GitHub Pages, which is run by GitHub, Inc. (USA). GitHub may log visitors' IP addresses and technical request data for security and operational purposes. GitHub's own privacy statement applies to that data.
 - **No cookies or analytics.** We do not currently set cookies or use analytics or advertising trackers. If that changes, we will update this policy first.
+- **Film.** Our home page shows a film that is hosted on YouTube, which is run by Google. Nothing is loaded from YouTube until you start the film. After that, your browser connects to YouTube, which receives your IP address, browser details and what you watch, and may store data on your device. Google's privacy policy applies to that data.
 - **Fonts.** Our pages load fonts from Google Fonts. When they load, your browser connects to Google's servers, which receive your IP address and browser details. Google's privacy policy applies to that data.
 - **Contact form.** Our contact form does not send or store anything on our website. It opens your own email app with a message addressed to account@dumc.com.au. You can review the message before you send it, and we receive it only if you send it.
 
