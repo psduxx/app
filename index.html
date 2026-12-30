@@ -42,10 +42,32 @@
   "taxID": "50 695 871 482",
   "url": "https://dumc.com.au/",
   "email": "account@dumc.com.au",
+  "sameAs": ["https://www.youtube.com/@dumcmining"],
   "description": "AI-first mining engineering consulting and on-site support for open-cut operations: dragline, drill and blast, truck and shovel, and mid-term design, backed by in-house mine design software built with AI.",
   "areaServed": { "@type": "Country", "name": "Australia" },
   "address": { "@type": "PostalAddress", "addressRegion": "QLD", "addressCountry": "AU" },
   "knowsAbout": ["Artificial intelligence in mine design", "Dragline mine design", "Drill and blast design", "Truck and shovel mine design", "Mid-term mine planning", "On-site mining engineering support", "Pit water management"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Mine Design in One Window: Built with AI by a Mining Engineer",
+  "description": "One mine plan in five steps in DUMC's own mine design software: design, drill and blast, dragline, volume check and report.",
+  "thumbnailUrl": [
+    "https://dumc.com.au/assets/work/film.jpg",
+    "https://i.ytimg.com/vi/lPmxnlLWrPs/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-12-30",
+  "duration": "PT2M45S",
+  "embedUrl": "https://www.youtube.com/embed/lPmxnlLWrPs",
+  "url": "https://www.youtube.com/watch?v=lPmxnlLWrPs",
+  "publisher": {
+    "@type": "Organization",
+    "name": "DUMC",
+    "url": "https://dumc.com.au/"
+  }
 }
 </script>
 <!-- DUMC Pty Ltd · ACN 695 871 482 · ABN 50 695 871 482 -->
@@ -235,6 +257,21 @@ header:not(.solid) .btn{background:#f2a516;border-color:#f2a516;color:#1b1405}
 .stage.bar>video{height:calc(100% - 52px)}.stage.bar>.scrub{background:none}
 @media (max-width:900px){.stage.bar{aspect-ratio:auto;min-height:0}.stage.bar>video{position:static;display:block;height:auto;aspect-ratio:16/9}.stage.bar>.scrub{position:static;background:var(--vp)}}
 
+/* film: the cover is ours, the player comes from YouTube once someone presses play */
+.film>img{object-position:right}
+.btn svg{flex:none;width:.72em;height:.72em;fill:currentColor}
+.film .play{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding-left:6.5%;color:#e8ecef;text-decoration:none;font:700 clamp(1.05rem,2.7vw,2.1rem)/1.05 var(--f-cond)}
+.film .play i{display:grid;place-items:center;width:clamp(54px,9vw,92px);aspect-ratio:1;border-radius:50%;background:#f2a516;color:#1b1405;box-shadow:0 0 0 0 rgba(242,165,22,.45);transition:transform .2s,box-shadow .2s}
+.film .play i svg{width:42%;height:42%;fill:currentColor;transform:translateX(6%)}
+.film .play:hover i{transform:scale(1.06);box-shadow:0 0 0 12px rgba(242,165,22,.18)}
+.film .play small{display:block;margin-top:8px;font:500 .82rem/1 var(--f-num);color:#c4ccd4}
+.film .play:focus-visible{outline-offset:-4px}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#film{scroll-margin:10px 0}
+@media (min-width:601px) and (max-width:900px){.tabs{flex-wrap:wrap}.tabs button{padding:10px 7px}}
+@media (max-width:600px){.film .play{gap:10px;font-size:clamp(.9rem,4.4vw,1.3rem)}.film .play small{margin-top:6px;font-size:.74rem}.film .w{display:none}#t-film{grid-column:1/-1}}
+@media (max-height:500px) and (min-width:601px){.stage.film{aspect-ratio:auto;height:calc(100svh - 84px);min-height:0}}
+
 /* what's new */
 .log{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:900px){.log{grid-template-columns:1fr 1fr}}
@@ -321,7 +358,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
 @media (prefers-reduced-motion:reduce){.era figure img{transition:none}.era:hover figure img{transform:none}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.steps .bar{transition:none}.tile,.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.film .play i{transition:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.steps .bar{transition:none}.tile,.btn{transition:none}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.sect{display:none}</style></noscript>
 </head>
@@ -361,7 +398,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       <p class="lead">Consulting and on-site support for open-cut mines, with AI and our own 3D design software.</p>
       <div class="cta">
         <a class="btn" href="#contact">Book a call</a>
-        <a class="btn ghost" href="#software">See the software ↓</a>
+        <a class="btn ghost" href="#software" data-film><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z"/></svg>Watch the film</a>
       </div>
       <div class="chips" aria-label="Disciplines">
         <a href="#consulting" data-tile="0">Dragline</a>
@@ -407,7 +444,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
           <li><b>New tools every week.</b> <a href="#new">See what's new →</a></li>
         </ul>
       </div>
-      <p class="tm">AutoCAD, Vulcan and Minescape are trade marks of their owners and are named only as examples of their era.</p>
+      <p class="tm">Product names on this page and in the film are trade marks of their owners.</p>
     </div>
   </section>
 
@@ -455,16 +492,31 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     <div class="wrap">
       <div class="sec-head rv">
         <div><span class="label">Software</span><h2>Our software at work.</h2></div>
-        <p>Built in-house for our own work. Pick a tool and see what it does.</p>
+        <p>Built in-house for our own work. Watch the film, then pick a tool.</p>
       </div>
 
       <div class="tabs rv" role="tablist" aria-label="Software tools">
-        <button role="tab" id="t-drag" aria-controls="p-drag" aria-selected="true">Dragline <span class="new">NEW</span></button>
+        <button role="tab" id="t-film" aria-controls="p-film" aria-selected="true">Film</button>
+        <button role="tab" id="t-drag" aria-controls="p-drag" aria-selected="false" tabindex="-1">Dragline <span class="new">NEW</span></button>
         <button role="tab" id="t-drill" aria-controls="p-drill" aria-selected="false" tabindex="-1">Drill &amp; blast <span class="new">NEW</span></button>
         <button role="tab" id="t-real" aria-controls="p-real" aria-selected="false" tabindex="-1">Realistic view</button>
         <button role="tab" id="t-level" aria-controls="p-level" aria-selected="false" tabindex="-1">Live level</button>
         <button role="tab" id="t-design" aria-controls="p-design" aria-selected="false" tabindex="-1">3D design</button>
         <button role="tab" id="t-water" aria-controls="p-water" aria-selected="false" tabindex="-1">Pit water</button>
+      </div>
+
+      <!-- Film: nothing is loaded from YouTube until play is pressed -->
+      <div class="app pane rv" role="tabpanel" id="p-film" aria-labelledby="t-film">
+        <div class="stage film" id="film">
+          <img src="assets/work/film.jpg" alt="A dragline swings its bucket out over the spoil, drawn as a cut-away block in low sun: highwall on the left, the black coal seam open in front of it, broken rock lying back on the right." loading="lazy" width="1920" height="1080" />
+          <a class="play" href="https://www.youtube.com/watch?v=lPmxnlLWrPs" target="_blank" rel="noopener" data-yt="lPmxnlLWrPs" aria-label="Play the film, Mine design in one window, 2 minutes 45 seconds"><i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1v10l8-5z"/></svg></i><span>Mine design<br />in one window<small><span class="w">Watch the film · </span>2:45</small></span></a>
+        </div>
+        <div class="side">
+          <h3>Five planning steps</h3>
+          <p>Design, drill and blast, dragline, volume check and report.</p>
+          <a class="zoom" id="filmOut" href="https://www.youtube.com/watch?v=lPmxnlLWrPs" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          <p class="note">Made-up example sites. The film plays from YouTube.</p>
+        </div>
       </div>
 
       <!-- Realistic view -->
@@ -509,7 +561,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       </div>
 
       <!-- Dragline -->
-      <div class="app pane rv" role="tabpanel" id="p-drag" aria-labelledby="t-drag">
+      <div class="app pane" role="tabpanel" id="p-drag" aria-labelledby="t-drag" hidden>
         <div class="stage">
           <img src="assets/work/coal/strip.jpg" data-full="assets/work/coal/strip-full.jpg" alt="A walking dragline on its pad above a strip dug down to the black coal, the highwall on the left and the broken rock lying back at 37 degrees on the right, in low afternoon sun." loading="lazy" width="1920" height="1080" />
           <img src="assets/work/dragline-sections.jpg" data-full="assets/work/dragline-sections-full.jpg" alt="Four cross-sections through neighbouring blocks of a dragline strip: coal exposed, digging, the dragline on its pad, and the next block. The key is orange, the block yellow and the spoil blue." loading="lazy" width="1920" height="1080" hidden />
@@ -684,7 +736,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
   </div>
   <div class="wrap">
     <span>© <span id="yr">2026</span> DUMC Pty Ltd · ACN 695 871 482 · ABN 50 695 871 482 · Queensland</span>
-    <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    <span><a href="https://www.youtube.com/@dumcmining" target="_blank" rel="noopener me">YouTube</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
   </div>
 </footer>
 
@@ -873,7 +925,7 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
     tabs.forEach(function (t) {
       var on = t === tab, p = $(t.getAttribute('aria-controls'));
       t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on;
-      if (on) p.classList.add('in');
+      if (on) p.classList.add('in'); else p.querySelectorAll('iframe').forEach(function (f) { f.remove(); });
       p.querySelectorAll('video').forEach(function (v) { if (!on) v.pause(); else if (!reduce && !v.hidden && !v.dataset.user) v.play().catch(function () {}); });
     });
   };
@@ -884,6 +936,20 @@ footer .about{display:block;margin-bottom:16px}footer .about p{max-width:680px;c
       var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n);
     });
   });
+
+  /* film: the YouTube player is put in when someone presses play, and taken out when they leave the tab */
+  (function () {
+    var stage = $('film'), play = stage.querySelector('.play'), out = $('filmOut'), id = play.dataset.yt;
+    var stop = function () { var f = stage.querySelector('iframe'); if (f) f.remove(); };
+    var start = function () {
+      stop(); var f = document.createElement('iframe');
+      f.title = 'Film: Mine design in one window'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1'; stage.appendChild(f); f.focus({ preventScroll: true });
+    };
+    play.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); start(); });
+    out.addEventListener('click', stop); addEventListener('popstate', stop);
+    document.querySelectorAll('[data-film]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.pushState(null, '', '#software'); select($('t-film')); start(); stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }); });
+  })();
 
   /* live level: real frames from our software, one per RL */
   var LV = [{"rl":66,"above":"50,523,449","below":"8,714","line":"523.8 m"},{"rl":70,"above":"46,191,714","below":"216,967","line":"1,830.8 m"},{"rl":74,"above":"42,028,966","below":"594,207","line":"1,915.1 m"},{"rl":78,"above":"37,896,446","below":"1,001,674","line":"1,996.5 m"},{"rl":82,"above":"33,794,235","below":"1,439,451","line":"2,082.0 m"},{"rl":86,"above":"29,731,283","below":"1,916,487","line":"2,298.5 m"},{"rl":90,"above":"25,708,751","below":"2,433,942","line":"3,255.3 m"},{"rl":94,"above":"21,751,936","below":"3,017,115","line":"4,364.0 m"},{"rl":98,"above":"17,907,154","below":"3,712,320","line":"6,493.0 m"},{"rl":102,"above":"14,223,488","below":"4,568,643","line":"8,489.7 m"},{"rl":106,"above":"10,720,338","below":"5,605,480","line":"8,234.9 m"},{"rl":110,"above":"7,387,124","below":"6,812,254","line":"7,513.0 m"},{"rl":114,"above":"4,226,266","below":"8,191,383","line":"7,293.8 m"},{"rl":118,"above":"1,505,718","below":"10,010,824","line":"8,540.0 m"},{"rl":122,"above":"186,972","below":"13,232,065","line":"5,544.4 m"}];
